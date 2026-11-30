@@ -11,7 +11,8 @@
     "dev": "vite --config vite/config.dev.mjs",
     "build": "vite build --config vite/config.prod.mjs",
     "codegen": "npx graphql-codegen",
-    "sprites:generate": "sh ./scripts/split-image.sh ./public/assets/special.png ./public/tiles 32 32"
+    "sprites:generate": "sh ./scripts/split-image.sh ./public/assets/special.png ./public/tiles 32 32",
+    "test": "node --import tsx --test \"src/**/*.test.ts\""
   },
   "dependencies": {
     "@apollo/client": "^3.10.8",
@@ -46,6 +47,7 @@
     "prettier-plugin-tailwindcss": "^0.6.5",
     "tailwindcss": "^3.4.4",
     "terser": "^5.28.1",
+    "tsx": "^4.19.2",
     "typescript": "^5.2.2",
     "vite": "^5.3.1",
     "vite-plugin-graphql-loader": "^3.0.1"

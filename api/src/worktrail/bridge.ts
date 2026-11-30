@@ -7,6 +7,7 @@ import {
   WorktrailConfig,
   WorktrailError,
 } from "./client"
+import { deskItems } from "./desk"
 import { Agent, apply, emptyOffice, Moment, Office } from "./office"
 
 interface Tile {
@@ -32,76 +33,6 @@ const RETRY_MAX_MS = 30_000
 // Where agents wait when every desk is taken.
 const LOBBY: Tile = { x: 10, y: 4 }
 const LOBBY_WIDTH = 9
-// A desk surface is seven tiles across and two deep. Items are indexes into
-// the item sheet; tall items are a top tile over a bottom tile.
-const DESK_WIDTH = 7
-type Item = [top: number, bottom: number]
-const ITEM = {
-  monitorLeft: [6, 0],
-  monitorCentre: [7, 0],
-  monitorRight: [8, 0],
-  keyboard: [0, 46],
-  laptop: [12, 32],
-  paper: [64, 84],
-  sprout: [0, 85],
-  bush: [67, 87],
-  tree: [66, 86],
-  bonsai: [68, 88],
-  duck: [0, 122],
-  globe: [126, 146],
-  trophy: [123, 143],
-} satisfies Record<string, Item>
-
-// Everything on a desk says something true about its owner, so two desks
-// only look alike when the agents behind them are in the same position.
-export const deskItems = (agent: Agent): number[] => {
-  const columns = new Array<Item | undefined>(DESK_WIDTH)
-
-  // Column 0: a sheet of paper while handoffs wait unread.
-  if (agent.inbox > 0) {
-    columns[0] = ITEM.paper
-  }
-  // Column 1: a plant that grows with the progress the agent has reported.
-  columns[1] =
-    agent.notes >= 200
-      ? ITEM.bonsai
-      : agent.notes >= 50
-        ? ITEM.tree
-        : agent.notes >= 10
-          ? ITEM.bush
-          : agent.notes >= 1
-            ? ITEM.sprout
-            : undefined
-  // Columns 2 to 4: one screen per task in flight, up to three. With none,
-  // just a laptop.
-  if (agent.inFlight === 0) {
-    columns[3] = ITEM.laptop
-  } else {
-    columns[3] = [ITEM.monitorCentre[0], ITEM.keyboard[1]]
-    if (agent.inFlight >= 2) {
-      columns[2] = ITEM.monitorLeft
-    }
-    if (agent.inFlight >= 3) {
-      columns[4] = ITEM.monitorRight
-    }
-  }
-  // Column 5: a rubber duck while blocked, otherwise a globe once the agent
-  // has had a decision accepted.
-  if (agent.blocked) {
-    columns[5] = ITEM.duck
-  } else if (agent.decisions > 0) {
-    columns[5] = ITEM.globe
-  }
-  // Column 6: a trophy once work has shipped.
-  if (agent.shipped > 0) {
-    columns[6] = ITEM.trophy
-  }
-
-  return [0, 1].flatMap((row) =>
-    Array.from({ length: DESK_WIDTH }, (_, column) => columns[column]?.[row] ?? 0),
-  )
-}
-
 const characterFor = (agentId: string): number =>
   createHash("sha256").update(agentId).digest()[0] % CHARACTER_COUNT
 
@@ -242,13 +173,13 @@ export const worktrailBridge = ({
   // The floor belongs to this workspace. Desks are seated by order of first
   // appearance, so earlier assignments from any source are cleared first.
   const prepareFloor = async () => {
-    const { rows } = await pool.query<{ id: string; props: any }>(
-      `SELECT id, props FROM markers WHERE type = 'desk' ORDER BY id`,
+    const { rows } = await pool.query<{ id: string; chair: Tile }>(
+      `
+        SELECT id, props->'position'->'chair' AS chair
+        FROM markers WHERE type = 'desk' ORDER BY id
+      `,
     )
-    desks = rows.map((row) => ({
-      id: row.id,
-      chair: row.props.position.chair as Tile,
-    }))
+    desks = rows
     await pool.query(`DELETE FROM player_markers`)
   }
 

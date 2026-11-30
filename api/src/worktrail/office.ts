@@ -81,7 +81,7 @@ export type Moment = { kind: "handoff"; from: string; to: string }
 
 export const HEADLINE_LIMIT = 40
 const BODY_LIMIT = 600
-export const DECISION_LIMIT = 12
+const DECISION_LIMIT = 12
 
 export const emptyOffice = (): Office => ({
   seq: 0,

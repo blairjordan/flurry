@@ -6,6 +6,7 @@ Flurry draws a Worktrail workspace as an office. Read `README.md` first for what
 
 - **Worktrail is the source of truth.** Flurry stores nothing that cannot be rebuilt by replaying the workspace's events.
 - **`api/src/worktrail/office.ts`** is a pure reducer: `apply(office, event)` updates the office and returns the moments worth animating. All rules about what an event means live here, with tests in `office.test.ts`.
+- **`api/src/worktrail/desk.ts`** decides what sits on a desk from the agent's state. Also pure, with tests in `desk.test.ts`.
 - **`api/src/worktrail/bridge.ts`** is the only writer to the database. On start it replays every event, writes the result, then follows the event stream. It owns desk assignment and where each agent stands.
 - **`api/src/worktrail/client.ts`** is the HTTP client for Worktrail's `/v1/events`, `/v1/stream` and `/v1/agents`.
 - **The GraphQL API is read-only.** Every request runs as the `anonymous` database role and default mutations are disabled.

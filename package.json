@@ -10,7 +10,8 @@
     "dev": "pnpm -r dev",
     "build:api": "pnpm -r --filter {./api/**} build",
     "build:client": "pnpm -r --filter {./client/**} build",
-    "codegen": "pnpm -r --filter {./client/**} codegen"
+    "codegen": "pnpm -r --filter {./client/**} codegen",
+    "test": "pnpm -r test"
   },
   "license": "ISC",
   "devDependencies": {

@@ -74,7 +74,8 @@ pnpm db:migrate
 pnpm dev
 ```
 
-- `pnpm --filter flurry-api test` runs the tests for the event mapping.
+- `pnpm test` runs the tests: the event mapping, desk items and Worktrail client in `api/`, and the display rules in `client/`.
+- The API needs Node 24 or older (see above). The client and tests run on any current Node.
 - `pnpm codegen` regenerates the client's GraphQL types. The API must be running. Run it after changing a `.graphql` file or the database schema.
 - The office has 12 desks. Further agents stand in the open area at the top of the floor.
 

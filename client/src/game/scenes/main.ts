@@ -104,7 +104,7 @@ interface Character {
   sprite: Phaser.GameObjects.Sprite
   label: Tag
   badge: Tag
-  // The chair tile redrawn in front of the agent while it is seated.
+  // The chair the agent is sitting in, if any.
   seat?: Tile
   // Bumped on every new destination so a finished walk can tell it is stale.
   journey: number
@@ -358,14 +358,6 @@ export class GameScene extends Phaser.Scene {
         }
       })
 
-    this.gridEngine.addCharacter({
-      id: agent.id,
-      sprite,
-      walkingAnimationMapping: agent.characterIndex,
-      startPosition: agent.position,
-      facingDirection: agent.position.direction as Direction,
-    })
-
     const character: Character = {
       agent,
       sprite,
@@ -379,6 +371,12 @@ export class GameScene extends Phaser.Scene {
     this.drawCharacter(character)
     if (agent.position.state === "sitting") {
       this.sit(character)
+    } else {
+      this.place(
+        character,
+        agent.position,
+        agent.position.direction as Direction,
+      )
     }
   }
 
@@ -387,14 +385,13 @@ export class GameScene extends Phaser.Scene {
     character.agent = agent
 
     if (previous.characterIndex !== agent.characterIndex) {
-      const at = this.gridEngine.getPosition(agent.id)
-      this.gridEngine.removeCharacter(agent.id)
-      this.gridEngine.addCharacter({
-        id: agent.id,
-        sprite: character.sprite,
-        walkingAnimationMapping: agent.characterIndex,
-        startPosition: at,
-      })
+      const { seat } = character
+      this.place(
+        character,
+        seat ?? this.gridEngine.getPosition(agent.id),
+        seat ? Direction.UP : this.gridEngine.getFacingDirection(agent.id),
+        seat ? SEAT_RAISE : 0,
+      )
     }
 
     const moved =
@@ -442,7 +439,9 @@ export class GameScene extends Phaser.Scene {
     raise = 0,
   ) {
     const { id, characterIndex } = character.agent
-    this.gridEngine.removeCharacter(id)
+    if (this.gridEngine.hasCharacter(id)) {
+      this.gridEngine.removeCharacter(id)
+    }
     this.gridEngine.addCharacter({
       id,
       sprite: character.sprite,
