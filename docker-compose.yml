@@ -45,15 +45,10 @@ services:
     environment:
       PORT: 3000
       DATABASE_URL: postgres://flurryuser:flurrypassword@db:5432/flurrydb?sslmode=disable
-      SERVER_SECRET_KEY: ${SERVER_SECRET_KEY:-local-dev-secret}
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      CLOUDFLARE_ACCOUNT_ID: ${CLOUDFLARE_ACCOUNT_ID:-}
-      CLOUDFLARE_API_KEY: ${CLOUDFLARE_API_KEY:-}
-      CLOUDFLARE_STREAM_WEBHOOK_PATH: ${CLOUDFLARE_STREAM_WEBHOOK_PATH:-/streamWebhookHandler}
-      CLOUDFLARE_CUSTOM_URL: ${CLOUDFLARE_CUSTOM_URL:-}
-      RESEND_API_KEY: ${RESEND_API_KEY:-}
-      NOTIFICATION_EMAIL_SENDER: ${NOTIFICATION_EMAIL_SENDER:-}
-      NOTIFICATION_EMAIL_RECIPIENT: ${NOTIFICATION_EMAIL_RECIPIENT:-}
+      WORKTRAIL_URL: ${WORKTRAIL_URL:?set WORKTRAIL_URL}
+      WORKTRAIL_WORKSPACE: ${WORKTRAIL_WORKSPACE:-personal}
+      WORKTRAIL_TOKEN: ${WORKTRAIL_TOKEN:?set WORKTRAIL_TOKEN}
+      WORKTRAIL_AGENT_NAMES: ${WORKTRAIL_AGENT_NAMES:-}
     ports:
       - "3000:3000"
     restart: unless-stopped
@@ -65,10 +60,7 @@ services:
       args:
         VITE_HTTP_LINK: ${VITE_HTTP_LINK:-http://localhost:3000/graphql}
         VITE_WS_LINK: ${VITE_WS_LINK:-ws://localhost:3000/graphql}
-        VITE_APP_BASE_URL: ${VITE_APP_BASE_URL:-http://localhost:8080}
-        VITE_CLOUDFLARE_CUSTOMER_SUBDOMAIN: ${VITE_CLOUDFLARE_CUSTOMER_SUBDOMAIN:-}
-        VITE_MOONBEAM_RPC_URL: ${VITE_MOONBEAM_RPC_URL:-}
-        VITE_MOONBEAM_CHAIN_ID: ${VITE_MOONBEAM_CHAIN_ID:-}
+        VITE_WORKTRAIL_URL: ${VITE_WORKTRAIL_URL:-}
     depends_on:
       api:
         condition: service_started

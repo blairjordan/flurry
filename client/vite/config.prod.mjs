@@ -1,6 +1,5 @@
 import { defineConfig } from "vite"
 import react from "@vitejs/plugin-react"
-import { nodePolyfills } from "vite-plugin-node-polyfills"
 import graphql from "vite-plugin-graphql-loader"
 
 const phasermsg = () => {
@@ -21,7 +20,7 @@ const phasermsg = () => {
 
 export default defineConfig({
   base: "./",
-  plugins: [react(), graphql(), nodePolyfills(), phasermsg()],
+  plugins: [react(), graphql(), phasermsg()],
   logLevel: "warning",
   build: {
     rollupOptions: {

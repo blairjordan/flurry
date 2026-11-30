@@ -460,10 +460,6 @@
          "tilecount":400,
          "tileheight":32,
          "tilewidth":32
-        }, 
-        {
-         "firstgid":26781,
-         "source":"..\/..\/..\/assets\/modern_interiors.tsx"
         }],
  "tilewidth":32,
  "type":"map",

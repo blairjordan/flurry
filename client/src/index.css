@@ -11,14 +11,13 @@
 }
 .pixel-font {
   font-family: "Pixelify Sans", sans-serif;
-  font-size: 12px;
 }
 
 body {
   margin: 0;
   padding: 0;
   background-color: #000000;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 #app {

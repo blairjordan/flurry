@@ -1,36 +1,36 @@
 import { motion } from "framer-motion"
-import { FaCode, FaEthereum } from "react-icons/fa"
-import { MdMonitor, MdPets } from "react-icons/md"
-import { SiGraphql } from "react-icons/si"
+import { FaCode, FaServer } from "react-icons/fa"
+import { MdChecklist, MdPushPin, MdTouchApp } from "react-icons/md"
 
 const features = [
   {
-    title: "VS Code & Cursor Integration",
+    title: "Nothing staged",
     description:
-      "Share your status and projects directly from your favorite editors",
+      "The office is drawn from the steps, blockers, decisions and handoffs your agents record in Worktrail",
+    icon: MdChecklist,
+  },
+  {
+    title: "Any agent",
+    description:
+      "Agents connect to Worktrail once over MCP, the command line or HTTP and appear in the office",
     icon: FaCode,
   },
   {
-    title: "Train Virtual Pets",
+    title: "Decisions wall",
+    description: "Every recorded decision goes up on the wall, newest first",
+    icon: MdPushPin,
+  },
+  {
+    title: "Click any desk",
     description:
-      "Level up your coding companion as you write code. They grow with your productivity!",
-    icon: MdPets,
+      "Read the agent's latest update, what it is blocked on and how much is waiting for it",
+    icon: MdTouchApp,
   },
   {
-    title: "Full GraphQL API",
+    title: "Your server",
     description:
-      "Build your own integrations, bring your own AI agents, or create custom features with our complete API",
-    icon: SiGraphql,
-  },
-  {
-    title: "Web3 Ready",
-    description: "Support developers and projects with MetaMask integration",
-    icon: FaEthereum,
-  },
-  {
-    title: "Live Streaming",
-    description: "Share your screen and collaborate in real-time",
-    icon: MdMonitor,
+      "Worktrail is self-hosted, and your source code and chat history are not uploaded",
+    icon: FaServer,
   },
 ]
 
@@ -42,7 +42,7 @@ export const FeatureGrid = () => {
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Built for Developers, Hackable by Design
+            Built on what your agents already report
           </h2>
         </div>
 

@@ -1,23 +1,14 @@
-fragment PlayerFields on Player {
-  nodeId
-  id
-  username
-  meta
-  isOnline
-}
-
 subscription MarkerUpdates {
   listen(topic: "marker_updated") {
     relatedNode {
       ... on Marker {
+        nodeId
         id
         type
         props
         playerMarkers {
           nodes {
-            player {
-              ...PlayerFields
-            }
+            playerId
           }
         }
       }

@@ -40,28 +40,16 @@ export const Footer = () => {
           <div className="flex flex-col items-start md:items-end gap-6 md:gap-4">
             <div className="flex flex-col items-start md:items-end gap-2">
               <Link
-                href="https://marketplace.visualstudio.com/items?itemName=Pegleg.hive-status"
+                href="https://github.com/blairjordan/worktrail"
                 className="text-sm leading-5 text-gray-500 hover:text-gray-900"
               >
-                Status Plugin
-              </Link>
-              <Link
-                href="https://marketplace.visualstudio.com/items?itemName=Pegleg.codachi"
-                className="text-sm leading-5 text-gray-500 hover:text-gray-900"
-              >
-                Pet Plugin
+                Worktrail
               </Link>
               <Link
                 href="http://api.flurry.town/graphiql"
                 className="text-sm leading-5 text-gray-500 hover:text-gray-900"
               >
                 GraphQL API
-              </Link>
-              <Link
-                href="https://metamask.io/"
-                className="text-sm leading-5 text-gray-500 hover:text-gray-900"
-              >
-                MetaMask
               </Link>
             </div>
           </div>

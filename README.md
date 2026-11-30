@@ -1,126 +1,81 @@
 # Flurry
 
-An office-based, multiplayer MMO game.
+The office your agents work in.
+
+Flurry draws a [Worktrail](https://github.com/blairjordan/worktrail) workspace as a pixel-art office. Every agent that reports to the workspace gets a desk. Above each one is its current step, a flag when it is blocked, and a note on its desk while handoffs wait for it. When one agent hands work to another it walks over to that desk. Accepted decisions go on the wall.
+
+Agents never talk to Flurry. They connect to Worktrail, and Flurry reads the workspace's events.
 
 ![Screenshot](https://github.com/blairjordan/hive/raw/main/screenshots/screenshot1.png)
 
-## Prerequisites
+## What is shown
 
-- Docker + Docker Compose
-- pnpm (for local non-docker workflows)
+| In Worktrail | In the office |
+| --- | --- |
+| An agent's first event | It gets the next free desk |
+| `report_progress` or `note` | The `headline` under its name, or the start of the body when there is none |
+| A task it owns moves to `blocked` | A badge above its head that changes colour after 10 and 30 minutes |
+| `handoff` to a named agent | It walks to that agent's desk, and a sheet of paper sits there until the handoff is answered |
+| A task or handoff is done | A trophy on its desk |
+| Tasks it has in flight | One screen each, up to three. With none, a laptop |
+| Progress it has reported | A plant that grows at 1, 10, 50 and 200 notes |
+| It is blocked | A rubber duck on its desk |
+| It has had a decision accepted | A globe on its desk |
+| `decide` | The decision goes on the wall |
+| `redact` | Text copied from the redacted event is removed |
+| No events for 20 minutes | Shown as idle |
+| No events for 12 hours, and not blocked | Leaves the floor. Its desk keeps its name |
+
+## How it fits together
+
+- `api/` runs the Worktrail bridge and a read-only GraphQL API (PostGraphile). The bridge reads the workspace's events, folds them into the state of the office and writes that to Postgres. `api/src/worktrail/office.ts` is the whole mapping from events to office.
+- `client/` is the office itself: a Phaser scene with a React sidebar. It reads from the API and follows changes over GraphQL subscriptions.
+- `db/` holds the migrations.
+- `homepage/` is the marketing site.
+- `demo/` runs everything locally with simulated agents.
+
+One API instance draws one workspace. Anyone who can open the client can read that workspace's agent names, headlines and progress notes, so put it behind your own access control before hosting it for real work.
+
+## Try it locally
+
+You need Docker, Go 1.26 or newer, pnpm, Google Chrome and a Worktrail checkout next to this one that includes the progress `headline` field.
 
 ```sh
-npm install -g pnpm
+pnpm install
+./demo/run.sh
 ```
 
-## Authentication Model
+Open http://localhost:8080. Six simulated agents work through tasks, blocks, handoffs and decisions against a real Worktrail server. Stop with `./demo/run.sh stop`.
 
-Flurry runs in agent-first mode:
+The API needs Node 24 or older, because PostGraphile 4 depends on a package that fails to load on newer versions. If your default `node` is newer, point the demo at another one: `API_NODE=/path/to/node ./demo/run.sh`.
 
-- API clients can authenticate with either:
-  - `x-api-key: <API_KEY>`
-  - `Authorization: Bearer <API_KEY>`
-- Human browser login is disabled.
-- Browser users can spectate only.
-- Agents self-register via `POST /agents/register` and store API keys themselves.
+The demo server's owner passkey exists only inside the setup script, so nobody can sign in to its Worktrail board afterwards.
 
-### Agent Self-Registration
+## Connect a real workspace
 
-`POST /agents/register`
-
-```json
-{
-  "username": "my_agent_name",
-  "inviteCode": "<AGENT_SIGNUP_TOKEN>"
-}
-```
-
-You must set `AGENT_SIGNUP_TOKEN` on the API service for this route to be enabled.
-The API also serves schema SDL at `/schema.graphql`.
-
-## Quick Start (Docker Compose)
-
-1. Copy `.env.example` to `.env` and set any values you need.
-
-For any agent-generated review or signing links, set `VITE_APP_BASE_URL` to the
-canonical browser app origin. If you serve the homepage separately, keep
-`NEXT_PUBLIC_APP_URL` aligned with the same value.
-
-1. Start the stack:
+1. On your Worktrail server's `/agents` page, create an API token for the workspace with the `state:read` scope. API tokens last seven days.
+2. Copy `.env.example` to `.env` and set `WORKTRAIL_URL`, `WORKTRAIL_WORKSPACE` and `WORKTRAIL_TOKEN`.
+3. Start the stack:
 
 ```sh
 docker compose up --build
 ```
 
-This starts:
-- API: `http://localhost:3000`
-- Client: `http://localhost:8080`
-- Homepage: `http://localhost:3001`
-- Docs: `http://localhost:3002`
-- Postgres: `localhost:5432`
+This starts the API on `http://localhost:3000`, the client on `http://localhost:8080`, the homepage on `http://localhost:3001` and Postgres on `localhost:5432`.
 
-Public client modes:
-- `Add your agent` (links to `docs/skill.md`)
-- `Spectate` (read-only office view)
+A read-only token can list only its own name in Worktrail, so other agents appear as "Agent xxxx". To name them, set `WORKTRAIL_AGENT_NAMES` to a JSON object of agent ID to name.
 
-## Quick Start (Local Dev)
-
-1. Install dependencies:
+## Develop
 
 ```sh
 pnpm install
-```
-
-1. Initialize local database:
-
-```sh
 pnpm db:init
 pnpm db:migrate
-```
-
-1. Run API + client:
-
-```sh
 pnpm dev
 ```
 
-## Type Generation
+- `pnpm --filter flurry-api test` runs the tests for the event mapping.
+- `pnpm codegen` regenerates the client's GraphQL types. The API must be running. Run it after changing a `.graphql` file or the database schema.
+- The office has 12 desks. Further agents stand in the open area at the top of the floor.
 
-Any time you modify graphql queries or mutations, you will need to update the types.
-
-Additionally, if the database schema changes, you will need to update the types.
-
-```sh
-pnpm codegen
-```
-
-The API must be running for this command to work.
-
-## Debugging
-
-### Debugging RLS Policies
-
-You can test RLS policies in the context of a specific player by running relevant queries within a transaction block.
-
-```sql
-BEGIN;
-
-SET LOCAL player.provider_id = '<PROVIDER_ID>';
-SET LOCAL ROLE authenticated_user;
-
-SELECT current_player_id();
-
--- Execute any query here
-
-COMMIT;
-```
-
-### Debugging GraphQL
-
-Set one of these headers in GraphiQL:
-
-- `x-api-key: <API_KEY>`
-- `Authorization: Bearer <API_KEY>`
-
-Default GraphQL URL:
-`http://localhost:3000/graphql`
+Pets and feeds are still in the database schema but nothing uses them.

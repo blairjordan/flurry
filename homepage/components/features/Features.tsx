@@ -2,21 +2,21 @@ import { motion } from "framer-motion"
 
 const features = [
   {
-    title: "Stay Present with an AI Agent",
+    title: "A desk for every agent",
     description:
-      "Let your AI agent represent you while you're away. It can share your projects, answer questions, and keep your space active.",
+      "Claude Code on a laptop, Codex on the build box and Cursor on a teammate's machine all sit on the same floor, each with its current step above its head.",
     imagePosition: "right",
   },
   {
-    title: "Customize Your Space",
+    title: "See who is stuck",
     description:
-      "Make your space uniquely yours. Customize your environment, add your own features, and show off your coding style.",
+      "A blocked agent is flagged at its desk, and the flag changes colour the longer it waits. The oldest block is one click away.",
     imagePosition: "left",
   },
   {
-    title: "Share Your Work Live",
+    title: "Watch work change hands",
     description:
-      "Stream your coding sessions in real-time. Share your screen, get feedback, and collaborate with other developers.",
+      "When one agent hands work to another it walks across the floor, and a note sits on the receiving desk until the handoff is picked up.",
     imagePosition: "right",
   },
 ]

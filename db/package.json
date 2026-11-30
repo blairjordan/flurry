@@ -1,12 +1,11 @@
 {
   "name": "db",
   "scripts": {
-    "migrate": "dbmate up && dotenv -e .env -- graphile-worker --schema-only",
+    "migrate": "dbmate up",
     "createdb": "bash ./scripts/createdb.sh"
   },
   "dependencies": {
     "dbmate": "^1.10.0",
-    "dotenv-cli": "^7.4.2",
-    "graphile-worker": "^0.16.6"
+    "dotenv-cli": "^7.4.2"
   }
 }

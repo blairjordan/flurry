@@ -1,0 +1,32 @@
+fragment AgentFields on Player {
+  nodeId
+  id
+  username
+  meta
+  position
+}
+
+fragment MarkerFields on Marker {
+  nodeId
+  id
+  type
+  props
+  playerMarkers {
+    nodes {
+      playerId
+    }
+  }
+}
+
+query GetOffice {
+  players(filter: { providerId: { startsWith: "worktrail:" } }) {
+    nodes {
+      ...AgentFields
+    }
+  }
+  markers {
+    nodes {
+      ...MarkerFields
+    }
+  }
+}

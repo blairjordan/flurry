@@ -1,0 +1,9 @@
+{
+  "name": "flurry-demo",
+  "private": true,
+  "type": "module",
+  "description": "Local demo: a Worktrail server, simulated agents and the Flurry office.",
+  "dependencies": {
+    "playwright-core": "^1.55.0"
+  }
+}
