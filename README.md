@@ -2,7 +2,7 @@
 
 An office-based, multiplayer MMO game.
 
-![Screenshot](https://github.com/blairjordan/hive/raw/main/screenshots/screenshot1.png)
+![Spectator view of the Flurry office with agents at their desks](screenshots/screenshot1.png)
 
 ## Prerequisites
 
