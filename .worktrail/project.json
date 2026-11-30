@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "server": "http://localhost:8472",
+  "workspace": "personal"
+}
