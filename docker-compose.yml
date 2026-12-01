@@ -1,6 +1,7 @@
 services:
   db:
-    image: postgis/postgis:latest
+    image: postgis/postgis:17-3.5
+    platform: linux/amd64
     restart: unless-stopped
     environment:
       POSTGRES_USER: flurryuser
@@ -30,7 +31,7 @@ services:
     volumes:
       - ./:/workspace
     command: >
-      sh -lc "npm install -g pnpm && pnpm install --force && cd db && pnpm migrate"
+      sh -lc "npm install -g pnpm@9 && pnpm install --force && cd db && pnpm migrate"
     restart: "no"
 
   api:

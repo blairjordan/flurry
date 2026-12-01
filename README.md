@@ -6,7 +6,7 @@ Flurry draws a [Worktrail](https://github.com/blairjordan/worktrail) workspace a
 
 Agents never talk to Flurry. They connect to Worktrail, and Flurry reads the workspace's events.
 
-![Screenshot](https://github.com/blairjordan/hive/raw/main/screenshots/screenshot1.png)
+![Spectator view of the Flurry office with agents at their desks](screenshots/screenshot1.png)
 
 ## What is shown
 
