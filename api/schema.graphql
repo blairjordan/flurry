@@ -17,74 +17,6 @@ type Query implements Node {
     nodeId: ID!
   ): Node
 
-  """Reads and enables pagination through a set of `FeedItem`."""
-  feedItems(
-    """Only read the first `n` values of the set."""
-    first: Int
-
-    """Only read the last `n` values of the set."""
-    last: Int
-
-    """
-    Skip the first `n` values from our `after` cursor, an alternative to cursor
-    based pagination. May not be used with `last`.
-    """
-    offset: Int
-
-    """Read all values in the set before (above) this cursor."""
-    before: Cursor
-
-    """Read all values in the set after (below) this cursor."""
-    after: Cursor
-
-    """The method to use when ordering `FeedItem`."""
-    orderBy: [FeedItemsOrderBy!] = [PRIMARY_KEY_ASC]
-
-    """
-    A condition to be used in determining which values should be returned by the collection.
-    """
-    condition: FeedItemCondition
-
-    """
-    A filter to be used in determining which values should be returned by the collection.
-    """
-    filter: FeedItemFilter
-  ): FeedItemsConnection
-
-  """Reads and enables pagination through a set of `Feed`."""
-  feeds(
-    """Only read the first `n` values of the set."""
-    first: Int
-
-    """Only read the last `n` values of the set."""
-    last: Int
-
-    """
-    Skip the first `n` values from our `after` cursor, an alternative to cursor
-    based pagination. May not be used with `last`.
-    """
-    offset: Int
-
-    """Read all values in the set before (above) this cursor."""
-    before: Cursor
-
-    """Read all values in the set after (below) this cursor."""
-    after: Cursor
-
-    """The method to use when ordering `Feed`."""
-    orderBy: [FeedsOrderBy!] = [PRIMARY_KEY_ASC]
-
-    """
-    A condition to be used in determining which values should be returned by the collection.
-    """
-    condition: FeedCondition
-
-    """
-    A filter to be used in determining which values should be returned by the collection.
-    """
-    filter: FeedFilter
-  ): FeedsConnection
-
   """Reads and enables pagination through a set of `Item`."""
   items(
     """Only read the first `n` values of the set."""
@@ -153,40 +85,6 @@ type Query implements Node {
     filter: MarkerFilter
   ): MarkersConnection
 
-  """Reads and enables pagination through a set of `Pet`."""
-  pets(
-    """Only read the first `n` values of the set."""
-    first: Int
-
-    """Only read the last `n` values of the set."""
-    last: Int
-
-    """
-    Skip the first `n` values from our `after` cursor, an alternative to cursor
-    based pagination. May not be used with `last`.
-    """
-    offset: Int
-
-    """Read all values in the set before (above) this cursor."""
-    before: Cursor
-
-    """Read all values in the set after (below) this cursor."""
-    after: Cursor
-
-    """The method to use when ordering `Pet`."""
-    orderBy: [PetsOrderBy!] = [PRIMARY_KEY_ASC]
-
-    """
-    A condition to be used in determining which values should be returned by the collection.
-    """
-    condition: PetCondition
-
-    """
-    A filter to be used in determining which values should be returned by the collection.
-    """
-    filter: PetFilter
-  ): PetsConnection
-
   """Reads and enables pagination through a set of `PlayerMarker`."""
   playerMarkers(
     """Only read the first `n` values of the set."""
@@ -221,74 +119,6 @@ type Query implements Node {
     filter: PlayerMarkerFilter
   ): PlayerMarkersConnection
 
-  """Reads and enables pagination through a set of `PlayerPet`."""
-  playerPets(
-    """Only read the first `n` values of the set."""
-    first: Int
-
-    """Only read the last `n` values of the set."""
-    last: Int
-
-    """
-    Skip the first `n` values from our `after` cursor, an alternative to cursor
-    based pagination. May not be used with `last`.
-    """
-    offset: Int
-
-    """Read all values in the set before (above) this cursor."""
-    before: Cursor
-
-    """Read all values in the set after (below) this cursor."""
-    after: Cursor
-
-    """The method to use when ordering `PlayerPet`."""
-    orderBy: [PlayerPetsOrderBy!] = [PRIMARY_KEY_ASC]
-
-    """
-    A condition to be used in determining which values should be returned by the collection.
-    """
-    condition: PlayerPetCondition
-
-    """
-    A filter to be used in determining which values should be returned by the collection.
-    """
-    filter: PlayerPetFilter
-  ): PlayerPetsConnection
-
-  """Reads and enables pagination through a set of `PlayerSubscription`."""
-  playerSubscriptions(
-    """Only read the first `n` values of the set."""
-    first: Int
-
-    """Only read the last `n` values of the set."""
-    last: Int
-
-    """
-    Skip the first `n` values from our `after` cursor, an alternative to cursor
-    based pagination. May not be used with `last`.
-    """
-    offset: Int
-
-    """Read all values in the set before (above) this cursor."""
-    before: Cursor
-
-    """Read all values in the set after (below) this cursor."""
-    after: Cursor
-
-    """The method to use when ordering `PlayerSubscription`."""
-    orderBy: [PlayerSubscriptionsOrderBy!] = [PRIMARY_KEY_ASC]
-
-    """
-    A condition to be used in determining which values should be returned by the collection.
-    """
-    condition: PlayerSubscriptionCondition
-
-    """
-    A filter to be used in determining which values should be returned by the collection.
-    """
-    filter: PlayerSubscriptionFilter
-  ): PlayerSubscriptionsConnection
-
   """Reads and enables pagination through a set of `Player`."""
   players(
     """Only read the first `n` values of the set."""
@@ -322,32 +152,11 @@ type Query implements Node {
     """
     filter: PlayerFilter
   ): PlayersConnection
-  feedItem(id: BigInt!): FeedItem
-  feed(id: BigInt!): Feed
-  feedByPlayerIdAndName(playerId: BigInt!, name: String!): Feed
   item(id: BigInt!): Item
   marker(id: BigInt!): Marker
-  pet(id: BigInt!): Pet
-  petBySpriteIndex(spriteIndex: Int!): Pet
   playerMarker(playerId: BigInt!, markerId: BigInt!): PlayerMarker
-  playerPet(playerId: BigInt!, petId: BigInt!): PlayerPet
-  playerSubscription(playerId: BigInt!, feedId: BigInt!): PlayerSubscription
   player(id: BigInt!): Player
   playerByProviderId(providerId: String!): Player
-  currentPlayerId: BigInt
-  currentPlayerProviderId: String
-
-  """Reads a single `FeedItem` using its globally unique `ID`."""
-  feedItemByNodeId(
-    """The globally unique `ID` to be used in selecting a single `FeedItem`."""
-    nodeId: ID!
-  ): FeedItem
-
-  """Reads a single `Feed` using its globally unique `ID`."""
-  feedByNodeId(
-    """The globally unique `ID` to be used in selecting a single `Feed`."""
-    nodeId: ID!
-  ): Feed
 
   """Reads a single `Item` using its globally unique `ID`."""
   itemByNodeId(
@@ -361,12 +170,6 @@ type Query implements Node {
     nodeId: ID!
   ): Marker
 
-  """Reads a single `Pet` using its globally unique `ID`."""
-  petByNodeId(
-    """The globally unique `ID` to be used in selecting a single `Pet`."""
-    nodeId: ID!
-  ): Pet
-
   """Reads a single `PlayerMarker` using its globally unique `ID`."""
   playerMarkerByNodeId(
     """
@@ -374,20 +177,6 @@ type Query implements Node {
     """
     nodeId: ID!
   ): PlayerMarker
-
-  """Reads a single `PlayerPet` using its globally unique `ID`."""
-  playerPetByNodeId(
-    """The globally unique `ID` to be used in selecting a single `PlayerPet`."""
-    nodeId: ID!
-  ): PlayerPet
-
-  """Reads a single `PlayerSubscription` using its globally unique `ID`."""
-  playerSubscriptionByNodeId(
-    """
-    The globally unique `ID` to be used in selecting a single `PlayerSubscription`.
-    """
-    nodeId: ID!
-  ): PlayerSubscription
 
   """Reads a single `Player` using its globally unique `ID`."""
   playerByNodeId(
@@ -404,35 +193,35 @@ interface Node {
   nodeId: ID!
 }
 
-"""A connection to a list of `FeedItem` values."""
-type FeedItemsConnection {
-  """A list of `FeedItem` objects."""
-  nodes: [FeedItem!]!
+"""A connection to a list of `Item` values."""
+type ItemsConnection {
+  """A list of `Item` objects."""
+  nodes: [Item!]!
 
   """
-  A list of edges which contains the `FeedItem` and cursor to aid in pagination.
+  A list of edges which contains the `Item` and cursor to aid in pagination.
   """
-  edges: [FeedItemsEdge!]!
+  edges: [ItemsEdge!]!
 
   """Information to aid in pagination."""
   pageInfo: PageInfo!
 
-  """The count of *all* `FeedItem` you could get from the connection."""
+  """The count of *all* `Item` you could get from the connection."""
   totalCount: Int!
 }
 
-type FeedItem implements Node {
+type Item implements Node {
   """
   A globally unique identifier. Can be used in various places throughout the system to identify this single value.
   """
   nodeId: ID!
   id: BigInt!
-  feedId: BigInt!
-  content: JSON!
-  createdAt: Datetime
-
-  """Reads a single `Feed` that is related to this `FeedItem`."""
-  feed: Feed
+  itemKey: String!
+  name: String!
+  type: String
+  description: String
+  price: BigFloat
+  props: JSON
 }
 
 """
@@ -443,336 +232,57 @@ strings and not numbers.
 scalar BigInt
 
 """
+A floating point number that requires more precision than IEEE 754 binary 64
+"""
+scalar BigFloat
+
+"""
 The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
 """
 scalar JSON
 
-"""
-A point in time as described by the [ISO
-8601](https://en.wikipedia.org/wiki/ISO_8601) standard. May or may not include a timezone.
-"""
-scalar Datetime
-
-type Feed implements Node {
-  """
-  A globally unique identifier. Can be used in various places throughout the system to identify this single value.
-  """
-  nodeId: ID!
-  id: BigInt!
-  playerId: BigInt!
-  name: String!
-  slug: String!
-  isPublic: Boolean!
-  createdAt: Datetime
-
-  """Reads a single `Player` that is related to this `Feed`."""
-  player: Player
-
-  """Reads and enables pagination through a set of `FeedItem`."""
-  feedItems(
-    """Only read the first `n` values of the set."""
-    first: Int
-
-    """Only read the last `n` values of the set."""
-    last: Int
-
-    """
-    Skip the first `n` values from our `after` cursor, an alternative to cursor
-    based pagination. May not be used with `last`.
-    """
-    offset: Int
-
-    """Read all values in the set before (above) this cursor."""
-    before: Cursor
-
-    """Read all values in the set after (below) this cursor."""
-    after: Cursor
-
-    """The method to use when ordering `FeedItem`."""
-    orderBy: [FeedItemsOrderBy!] = [PRIMARY_KEY_ASC]
-
-    """
-    A condition to be used in determining which values should be returned by the collection.
-    """
-    condition: FeedItemCondition
-
-    """
-    A filter to be used in determining which values should be returned by the collection.
-    """
-    filter: FeedItemFilter
-  ): FeedItemsConnection!
-
-  """Reads and enables pagination through a set of `PlayerSubscription`."""
-  playerSubscriptions(
-    """Only read the first `n` values of the set."""
-    first: Int
-
-    """Only read the last `n` values of the set."""
-    last: Int
-
-    """
-    Skip the first `n` values from our `after` cursor, an alternative to cursor
-    based pagination. May not be used with `last`.
-    """
-    offset: Int
-
-    """Read all values in the set before (above) this cursor."""
-    before: Cursor
-
-    """Read all values in the set after (below) this cursor."""
-    after: Cursor
-
-    """The method to use when ordering `PlayerSubscription`."""
-    orderBy: [PlayerSubscriptionsOrderBy!] = [PRIMARY_KEY_ASC]
-
-    """
-    A condition to be used in determining which values should be returned by the collection.
-    """
-    condition: PlayerSubscriptionCondition
-
-    """
-    A filter to be used in determining which values should be returned by the collection.
-    """
-    filter: PlayerSubscriptionFilter
-  ): PlayerSubscriptionsConnection!
-}
-
-type Player implements Node {
-  """
-  A globally unique identifier. Can be used in various places throughout the system to identify this single value.
-  """
-  nodeId: ID!
-  id: BigInt!
-  providerId: String
-  username: String!
-  meta: JSON
-  position: JSON
-  updatedAt: Datetime
-
-  """Reads and enables pagination through a set of `PlayerMarker`."""
-  playerMarkers(
-    """Only read the first `n` values of the set."""
-    first: Int
-
-    """Only read the last `n` values of the set."""
-    last: Int
-
-    """
-    Skip the first `n` values from our `after` cursor, an alternative to cursor
-    based pagination. May not be used with `last`.
-    """
-    offset: Int
-
-    """Read all values in the set before (above) this cursor."""
-    before: Cursor
-
-    """Read all values in the set after (below) this cursor."""
-    after: Cursor
-
-    """The method to use when ordering `PlayerMarker`."""
-    orderBy: [PlayerMarkersOrderBy!] = [PRIMARY_KEY_ASC]
-
-    """
-    A condition to be used in determining which values should be returned by the collection.
-    """
-    condition: PlayerMarkerCondition
-
-    """
-    A filter to be used in determining which values should be returned by the collection.
-    """
-    filter: PlayerMarkerFilter
-  ): PlayerMarkersConnection!
-
-  """Reads and enables pagination through a set of `PlayerPet`."""
-  playerPets(
-    """Only read the first `n` values of the set."""
-    first: Int
-
-    """Only read the last `n` values of the set."""
-    last: Int
-
-    """
-    Skip the first `n` values from our `after` cursor, an alternative to cursor
-    based pagination. May not be used with `last`.
-    """
-    offset: Int
-
-    """Read all values in the set before (above) this cursor."""
-    before: Cursor
-
-    """Read all values in the set after (below) this cursor."""
-    after: Cursor
-
-    """The method to use when ordering `PlayerPet`."""
-    orderBy: [PlayerPetsOrderBy!] = [PRIMARY_KEY_ASC]
-
-    """
-    A condition to be used in determining which values should be returned by the collection.
-    """
-    condition: PlayerPetCondition
-
-    """
-    A filter to be used in determining which values should be returned by the collection.
-    """
-    filter: PlayerPetFilter
-  ): PlayerPetsConnection!
-
-  """Reads and enables pagination through a set of `Feed`."""
-  feeds(
-    """Only read the first `n` values of the set."""
-    first: Int
-
-    """Only read the last `n` values of the set."""
-    last: Int
-
-    """
-    Skip the first `n` values from our `after` cursor, an alternative to cursor
-    based pagination. May not be used with `last`.
-    """
-    offset: Int
-
-    """Read all values in the set before (above) this cursor."""
-    before: Cursor
-
-    """Read all values in the set after (below) this cursor."""
-    after: Cursor
-
-    """The method to use when ordering `Feed`."""
-    orderBy: [FeedsOrderBy!] = [PRIMARY_KEY_ASC]
-
-    """
-    A condition to be used in determining which values should be returned by the collection.
-    """
-    condition: FeedCondition
-
-    """
-    A filter to be used in determining which values should be returned by the collection.
-    """
-    filter: FeedFilter
-  ): FeedsConnection!
-
-  """Reads and enables pagination through a set of `PlayerSubscription`."""
-  playerSubscriptions(
-    """Only read the first `n` values of the set."""
-    first: Int
-
-    """Only read the last `n` values of the set."""
-    last: Int
-
-    """
-    Skip the first `n` values from our `after` cursor, an alternative to cursor
-    based pagination. May not be used with `last`.
-    """
-    offset: Int
-
-    """Read all values in the set before (above) this cursor."""
-    before: Cursor
-
-    """Read all values in the set after (below) this cursor."""
-    after: Cursor
-
-    """The method to use when ordering `PlayerSubscription`."""
-    orderBy: [PlayerSubscriptionsOrderBy!] = [PRIMARY_KEY_ASC]
-
-    """
-    A condition to be used in determining which values should be returned by the collection.
-    """
-    condition: PlayerSubscriptionCondition
-
-    """
-    A filter to be used in determining which values should be returned by the collection.
-    """
-    filter: PlayerSubscriptionFilter
-  ): PlayerSubscriptionsConnection!
-}
-
-"""A connection to a list of `PlayerMarker` values."""
-type PlayerMarkersConnection {
-  """A list of `PlayerMarker` objects."""
-  nodes: [PlayerMarker!]!
-
-  """
-  A list of edges which contains the `PlayerMarker` and cursor to aid in pagination.
-  """
-  edges: [PlayerMarkersEdge!]!
-
-  """Information to aid in pagination."""
-  pageInfo: PageInfo!
-
-  """The count of *all* `PlayerMarker` you could get from the connection."""
-  totalCount: Int!
-}
-
-type PlayerMarker implements Node {
-  """
-  A globally unique identifier. Can be used in various places throughout the system to identify this single value.
-  """
-  nodeId: ID!
-  playerId: BigInt!
-  markerId: BigInt!
-  props: JSON
-
-  """Reads a single `Player` that is related to this `PlayerMarker`."""
-  player: Player
-
-  """Reads a single `Marker` that is related to this `PlayerMarker`."""
-  marker: Marker
-}
-
-type Marker implements Node {
-  """
-  A globally unique identifier. Can be used in various places throughout the system to identify this single value.
-  """
-  nodeId: ID!
-  id: BigInt!
-  type: String
-  props: JSON
-
-  """Reads and enables pagination through a set of `PlayerMarker`."""
-  playerMarkers(
-    """Only read the first `n` values of the set."""
-    first: Int
-
-    """Only read the last `n` values of the set."""
-    last: Int
-
-    """
-    Skip the first `n` values from our `after` cursor, an alternative to cursor
-    based pagination. May not be used with `last`.
-    """
-    offset: Int
-
-    """Read all values in the set before (above) this cursor."""
-    before: Cursor
-
-    """Read all values in the set after (below) this cursor."""
-    after: Cursor
-
-    """The method to use when ordering `PlayerMarker`."""
-    orderBy: [PlayerMarkersOrderBy!] = [PRIMARY_KEY_ASC]
-
-    """
-    A condition to be used in determining which values should be returned by the collection.
-    """
-    condition: PlayerMarkerCondition
-
-    """
-    A filter to be used in determining which values should be returned by the collection.
-    """
-    filter: PlayerMarkerFilter
-  ): PlayerMarkersConnection!
+"""A `Item` edge in the connection."""
+type ItemsEdge {
+  """A cursor for use in pagination."""
+  cursor: Cursor
+
+  """The `Item` at the end of the edge."""
+  node: Item!
 }
 
 """A location in a connection that can be used for resuming pagination."""
 scalar Cursor
 
-"""Methods to use when ordering `PlayerMarker`."""
-enum PlayerMarkersOrderBy {
+"""Information about pagination in a connection."""
+type PageInfo {
+  """When paginating forwards, are there more items?"""
+  hasNextPage: Boolean!
+
+  """When paginating backwards, are there more items?"""
+  hasPreviousPage: Boolean!
+
+  """When paginating backwards, the cursor to continue."""
+  startCursor: Cursor
+
+  """When paginating forwards, the cursor to continue."""
+  endCursor: Cursor
+}
+
+"""Methods to use when ordering `Item`."""
+enum ItemsOrderBy {
   NATURAL
-  PLAYER_ID_ASC
-  PLAYER_ID_DESC
-  MARKER_ID_ASC
-  MARKER_ID_DESC
+  ID_ASC
+  ID_DESC
+  ITEM_KEY_ASC
+  ITEM_KEY_DESC
+  NAME_ASC
+  NAME_DESC
+  TYPE_ASC
+  TYPE_DESC
+  DESCRIPTION_ASC
+  DESCRIPTION_DESC
+  PRICE_ASC
+  PRICE_DESC
   PROPS_ASC
   PROPS_DESC
   PRIMARY_KEY_ASC
@@ -780,41 +290,64 @@ enum PlayerMarkersOrderBy {
 }
 
 """
-A condition to be used against `PlayerMarker` object types. All fields are
-tested for equality and combined with a logical ‘and.’
+A condition to be used against `Item` object types. All fields are tested for equality and combined with a logical ‘and.’
 """
-input PlayerMarkerCondition {
-  """Checks for equality with the object’s `playerId` field."""
-  playerId: BigInt
+input ItemCondition {
+  """Checks for equality with the object’s `id` field."""
+  id: BigInt
 
-  """Checks for equality with the object’s `markerId` field."""
-  markerId: BigInt
+  """Checks for equality with the object’s `itemKey` field."""
+  itemKey: String
+
+  """Checks for equality with the object’s `name` field."""
+  name: String
+
+  """Checks for equality with the object’s `type` field."""
+  type: String
+
+  """Checks for equality with the object’s `description` field."""
+  description: String
+
+  """Checks for equality with the object’s `price` field."""
+  price: BigFloat
 
   """Checks for equality with the object’s `props` field."""
   props: JSON
 }
 
 """
-A filter to be used against `PlayerMarker` object types. All fields are combined with a logical ‘and.’
+A filter to be used against `Item` object types. All fields are combined with a logical ‘and.’
 """
-input PlayerMarkerFilter {
-  """Filter by the object’s `playerId` field."""
-  playerId: BigIntFilter
+input ItemFilter {
+  """Filter by the object’s `id` field."""
+  id: BigIntFilter
 
-  """Filter by the object’s `markerId` field."""
-  markerId: BigIntFilter
+  """Filter by the object’s `itemKey` field."""
+  itemKey: StringFilter
+
+  """Filter by the object’s `name` field."""
+  name: StringFilter
+
+  """Filter by the object’s `type` field."""
+  type: StringFilter
+
+  """Filter by the object’s `description` field."""
+  description: StringFilter
+
+  """Filter by the object’s `price` field."""
+  price: BigFloatFilter
 
   """Filter by the object’s `props` field."""
   props: JSONFilter
 
   """Checks for all expressions in this list."""
-  and: [PlayerMarkerFilter!]
+  and: [ItemFilter!]
 
   """Checks for any expressions in this list."""
-  or: [PlayerMarkerFilter!]
+  or: [ItemFilter!]
 
   """Negates the expression."""
-  not: PlayerMarkerFilter
+  not: ItemFilter
 }
 
 """
@@ -857,241 +390,6 @@ input BigIntFilter {
 
   """Greater than or equal to the specified value."""
   greaterThanOrEqualTo: BigInt
-}
-
-"""
-A filter to be used against JSON fields. All fields are combined with a logical ‘and.’
-"""
-input JSONFilter {
-  """
-  Is null (if `true` is specified) or is not null (if `false` is specified).
-  """
-  isNull: Boolean
-
-  """Equal to the specified value."""
-  equalTo: JSON
-
-  """Not equal to the specified value."""
-  notEqualTo: JSON
-
-  """
-  Not equal to the specified value, treating null like an ordinary value.
-  """
-  distinctFrom: JSON
-
-  """Equal to the specified value, treating null like an ordinary value."""
-  notDistinctFrom: JSON
-
-  """Included in the specified list."""
-  in: [JSON!]
-
-  """Not included in the specified list."""
-  notIn: [JSON!]
-
-  """Less than the specified value."""
-  lessThan: JSON
-
-  """Less than or equal to the specified value."""
-  lessThanOrEqualTo: JSON
-
-  """Greater than the specified value."""
-  greaterThan: JSON
-
-  """Greater than or equal to the specified value."""
-  greaterThanOrEqualTo: JSON
-
-  """Contains the specified JSON."""
-  contains: JSON
-
-  """Contains the specified key."""
-  containsKey: String
-
-  """Contains all of the specified keys."""
-  containsAllKeys: [String!]
-
-  """Contains any of the specified keys."""
-  containsAnyKeys: [String!]
-
-  """Contained by the specified JSON."""
-  containedBy: JSON
-}
-
-"""A `PlayerMarker` edge in the connection."""
-type PlayerMarkersEdge {
-  """A cursor for use in pagination."""
-  cursor: Cursor
-
-  """The `PlayerMarker` at the end of the edge."""
-  node: PlayerMarker!
-}
-
-"""Information about pagination in a connection."""
-type PageInfo {
-  """When paginating forwards, are there more items?"""
-  hasNextPage: Boolean!
-
-  """When paginating backwards, are there more items?"""
-  hasPreviousPage: Boolean!
-
-  """When paginating backwards, the cursor to continue."""
-  startCursor: Cursor
-
-  """When paginating forwards, the cursor to continue."""
-  endCursor: Cursor
-}
-
-"""A connection to a list of `PlayerPet` values."""
-type PlayerPetsConnection {
-  """A list of `PlayerPet` objects."""
-  nodes: [PlayerPet!]!
-
-  """
-  A list of edges which contains the `PlayerPet` and cursor to aid in pagination.
-  """
-  edges: [PlayerPetsEdge!]!
-
-  """Information to aid in pagination."""
-  pageInfo: PageInfo!
-
-  """The count of *all* `PlayerPet` you could get from the connection."""
-  totalCount: Int!
-}
-
-type PlayerPet implements Node {
-  """
-  A globally unique identifier. Can be used in various places throughout the system to identify this single value.
-  """
-  nodeId: ID!
-  playerId: BigInt!
-  petId: BigInt!
-  name: String
-  level: Int!
-  xp: Int!
-  createdAt: Datetime
-
-  """Reads a single `Player` that is related to this `PlayerPet`."""
-  player: Player
-
-  """Reads a single `Pet` that is related to this `PlayerPet`."""
-  pet: Pet
-}
-
-type Pet implements Node {
-  """
-  A globally unique identifier. Can be used in various places throughout the system to identify this single value.
-  """
-  nodeId: ID!
-  id: BigInt!
-  spriteIndex: Int!
-
-  """Reads and enables pagination through a set of `PlayerPet`."""
-  playerPets(
-    """Only read the first `n` values of the set."""
-    first: Int
-
-    """Only read the last `n` values of the set."""
-    last: Int
-
-    """
-    Skip the first `n` values from our `after` cursor, an alternative to cursor
-    based pagination. May not be used with `last`.
-    """
-    offset: Int
-
-    """Read all values in the set before (above) this cursor."""
-    before: Cursor
-
-    """Read all values in the set after (below) this cursor."""
-    after: Cursor
-
-    """The method to use when ordering `PlayerPet`."""
-    orderBy: [PlayerPetsOrderBy!] = [PRIMARY_KEY_ASC]
-
-    """
-    A condition to be used in determining which values should be returned by the collection.
-    """
-    condition: PlayerPetCondition
-
-    """
-    A filter to be used in determining which values should be returned by the collection.
-    """
-    filter: PlayerPetFilter
-  ): PlayerPetsConnection!
-}
-
-"""Methods to use when ordering `PlayerPet`."""
-enum PlayerPetsOrderBy {
-  NATURAL
-  PLAYER_ID_ASC
-  PLAYER_ID_DESC
-  PET_ID_ASC
-  PET_ID_DESC
-  NAME_ASC
-  NAME_DESC
-  LEVEL_ASC
-  LEVEL_DESC
-  XP_ASC
-  XP_DESC
-  CREATED_AT_ASC
-  CREATED_AT_DESC
-  PRIMARY_KEY_ASC
-  PRIMARY_KEY_DESC
-}
-
-"""
-A condition to be used against `PlayerPet` object types. All fields are tested
-for equality and combined with a logical ‘and.’
-"""
-input PlayerPetCondition {
-  """Checks for equality with the object’s `playerId` field."""
-  playerId: BigInt
-
-  """Checks for equality with the object’s `petId` field."""
-  petId: BigInt
-
-  """Checks for equality with the object’s `name` field."""
-  name: String
-
-  """Checks for equality with the object’s `level` field."""
-  level: Int
-
-  """Checks for equality with the object’s `xp` field."""
-  xp: Int
-
-  """Checks for equality with the object’s `createdAt` field."""
-  createdAt: Datetime
-}
-
-"""
-A filter to be used against `PlayerPet` object types. All fields are combined with a logical ‘and.’
-"""
-input PlayerPetFilter {
-  """Filter by the object’s `playerId` field."""
-  playerId: BigIntFilter
-
-  """Filter by the object’s `petId` field."""
-  petId: BigIntFilter
-
-  """Filter by the object’s `name` field."""
-  name: StringFilter
-
-  """Filter by the object’s `level` field."""
-  level: IntFilter
-
-  """Filter by the object’s `xp` field."""
-  xp: IntFilter
-
-  """Filter by the object’s `createdAt` field."""
-  createdAt: DatetimeFilter
-
-  """Checks for all expressions in this list."""
-  and: [PlayerPetFilter!]
-
-  """Checks for any expressions in this list."""
-  or: [PlayerPetFilter!]
-
-  """Negates the expression."""
-  not: PlayerPetFilter
 }
 
 """
@@ -1227,531 +525,6 @@ input StringFilter {
 }
 
 """
-A filter to be used against Int fields. All fields are combined with a logical ‘and.’
-"""
-input IntFilter {
-  """
-  Is null (if `true` is specified) or is not null (if `false` is specified).
-  """
-  isNull: Boolean
-
-  """Equal to the specified value."""
-  equalTo: Int
-
-  """Not equal to the specified value."""
-  notEqualTo: Int
-
-  """
-  Not equal to the specified value, treating null like an ordinary value.
-  """
-  distinctFrom: Int
-
-  """Equal to the specified value, treating null like an ordinary value."""
-  notDistinctFrom: Int
-
-  """Included in the specified list."""
-  in: [Int!]
-
-  """Not included in the specified list."""
-  notIn: [Int!]
-
-  """Less than the specified value."""
-  lessThan: Int
-
-  """Less than or equal to the specified value."""
-  lessThanOrEqualTo: Int
-
-  """Greater than the specified value."""
-  greaterThan: Int
-
-  """Greater than or equal to the specified value."""
-  greaterThanOrEqualTo: Int
-}
-
-"""
-A filter to be used against Datetime fields. All fields are combined with a logical ‘and.’
-"""
-input DatetimeFilter {
-  """
-  Is null (if `true` is specified) or is not null (if `false` is specified).
-  """
-  isNull: Boolean
-
-  """Equal to the specified value."""
-  equalTo: Datetime
-
-  """Not equal to the specified value."""
-  notEqualTo: Datetime
-
-  """
-  Not equal to the specified value, treating null like an ordinary value.
-  """
-  distinctFrom: Datetime
-
-  """Equal to the specified value, treating null like an ordinary value."""
-  notDistinctFrom: Datetime
-
-  """Included in the specified list."""
-  in: [Datetime!]
-
-  """Not included in the specified list."""
-  notIn: [Datetime!]
-
-  """Less than the specified value."""
-  lessThan: Datetime
-
-  """Less than or equal to the specified value."""
-  lessThanOrEqualTo: Datetime
-
-  """Greater than the specified value."""
-  greaterThan: Datetime
-
-  """Greater than or equal to the specified value."""
-  greaterThanOrEqualTo: Datetime
-}
-
-"""A `PlayerPet` edge in the connection."""
-type PlayerPetsEdge {
-  """A cursor for use in pagination."""
-  cursor: Cursor
-
-  """The `PlayerPet` at the end of the edge."""
-  node: PlayerPet!
-}
-
-"""A connection to a list of `Feed` values."""
-type FeedsConnection {
-  """A list of `Feed` objects."""
-  nodes: [Feed!]!
-
-  """
-  A list of edges which contains the `Feed` and cursor to aid in pagination.
-  """
-  edges: [FeedsEdge!]!
-
-  """Information to aid in pagination."""
-  pageInfo: PageInfo!
-
-  """The count of *all* `Feed` you could get from the connection."""
-  totalCount: Int!
-}
-
-"""A `Feed` edge in the connection."""
-type FeedsEdge {
-  """A cursor for use in pagination."""
-  cursor: Cursor
-
-  """The `Feed` at the end of the edge."""
-  node: Feed!
-}
-
-"""Methods to use when ordering `Feed`."""
-enum FeedsOrderBy {
-  NATURAL
-  ID_ASC
-  ID_DESC
-  PLAYER_ID_ASC
-  PLAYER_ID_DESC
-  NAME_ASC
-  NAME_DESC
-  SLUG_ASC
-  SLUG_DESC
-  IS_PUBLIC_ASC
-  IS_PUBLIC_DESC
-  CREATED_AT_ASC
-  CREATED_AT_DESC
-  PRIMARY_KEY_ASC
-  PRIMARY_KEY_DESC
-}
-
-"""
-A condition to be used against `Feed` object types. All fields are tested for equality and combined with a logical ‘and.’
-"""
-input FeedCondition {
-  """Checks for equality with the object’s `id` field."""
-  id: BigInt
-
-  """Checks for equality with the object’s `playerId` field."""
-  playerId: BigInt
-
-  """Checks for equality with the object’s `name` field."""
-  name: String
-
-  """Checks for equality with the object’s `slug` field."""
-  slug: String
-
-  """Checks for equality with the object’s `isPublic` field."""
-  isPublic: Boolean
-
-  """Checks for equality with the object’s `createdAt` field."""
-  createdAt: Datetime
-}
-
-"""
-A filter to be used against `Feed` object types. All fields are combined with a logical ‘and.’
-"""
-input FeedFilter {
-  """Filter by the object’s `id` field."""
-  id: BigIntFilter
-
-  """Filter by the object’s `playerId` field."""
-  playerId: BigIntFilter
-
-  """Filter by the object’s `name` field."""
-  name: StringFilter
-
-  """Filter by the object’s `slug` field."""
-  slug: StringFilter
-
-  """Filter by the object’s `isPublic` field."""
-  isPublic: BooleanFilter
-
-  """Filter by the object’s `createdAt` field."""
-  createdAt: DatetimeFilter
-
-  """Checks for all expressions in this list."""
-  and: [FeedFilter!]
-
-  """Checks for any expressions in this list."""
-  or: [FeedFilter!]
-
-  """Negates the expression."""
-  not: FeedFilter
-}
-
-"""
-A filter to be used against Boolean fields. All fields are combined with a logical ‘and.’
-"""
-input BooleanFilter {
-  """
-  Is null (if `true` is specified) or is not null (if `false` is specified).
-  """
-  isNull: Boolean
-
-  """Equal to the specified value."""
-  equalTo: Boolean
-
-  """Not equal to the specified value."""
-  notEqualTo: Boolean
-
-  """
-  Not equal to the specified value, treating null like an ordinary value.
-  """
-  distinctFrom: Boolean
-
-  """Equal to the specified value, treating null like an ordinary value."""
-  notDistinctFrom: Boolean
-
-  """Included in the specified list."""
-  in: [Boolean!]
-
-  """Not included in the specified list."""
-  notIn: [Boolean!]
-
-  """Less than the specified value."""
-  lessThan: Boolean
-
-  """Less than or equal to the specified value."""
-  lessThanOrEqualTo: Boolean
-
-  """Greater than the specified value."""
-  greaterThan: Boolean
-
-  """Greater than or equal to the specified value."""
-  greaterThanOrEqualTo: Boolean
-}
-
-"""A connection to a list of `PlayerSubscription` values."""
-type PlayerSubscriptionsConnection {
-  """A list of `PlayerSubscription` objects."""
-  nodes: [PlayerSubscription!]!
-
-  """
-  A list of edges which contains the `PlayerSubscription` and cursor to aid in pagination.
-  """
-  edges: [PlayerSubscriptionsEdge!]!
-
-  """Information to aid in pagination."""
-  pageInfo: PageInfo!
-
-  """
-  The count of *all* `PlayerSubscription` you could get from the connection.
-  """
-  totalCount: Int!
-}
-
-type PlayerSubscription implements Node {
-  """
-  A globally unique identifier. Can be used in various places throughout the system to identify this single value.
-  """
-  nodeId: ID!
-  playerId: BigInt!
-  feedId: BigInt!
-  createdAt: Datetime
-
-  """Reads a single `Player` that is related to this `PlayerSubscription`."""
-  player: Player
-
-  """Reads a single `Feed` that is related to this `PlayerSubscription`."""
-  feed: Feed
-}
-
-"""A `PlayerSubscription` edge in the connection."""
-type PlayerSubscriptionsEdge {
-  """A cursor for use in pagination."""
-  cursor: Cursor
-
-  """The `PlayerSubscription` at the end of the edge."""
-  node: PlayerSubscription!
-}
-
-"""Methods to use when ordering `PlayerSubscription`."""
-enum PlayerSubscriptionsOrderBy {
-  NATURAL
-  PLAYER_ID_ASC
-  PLAYER_ID_DESC
-  FEED_ID_ASC
-  FEED_ID_DESC
-  CREATED_AT_ASC
-  CREATED_AT_DESC
-  PRIMARY_KEY_ASC
-  PRIMARY_KEY_DESC
-}
-
-"""
-A condition to be used against `PlayerSubscription` object types. All fields are
-tested for equality and combined with a logical ‘and.’
-"""
-input PlayerSubscriptionCondition {
-  """Checks for equality with the object’s `playerId` field."""
-  playerId: BigInt
-
-  """Checks for equality with the object’s `feedId` field."""
-  feedId: BigInt
-
-  """Checks for equality with the object’s `createdAt` field."""
-  createdAt: Datetime
-}
-
-"""
-A filter to be used against `PlayerSubscription` object types. All fields are combined with a logical ‘and.’
-"""
-input PlayerSubscriptionFilter {
-  """Filter by the object’s `playerId` field."""
-  playerId: BigIntFilter
-
-  """Filter by the object’s `feedId` field."""
-  feedId: BigIntFilter
-
-  """Filter by the object’s `createdAt` field."""
-  createdAt: DatetimeFilter
-
-  """Checks for all expressions in this list."""
-  and: [PlayerSubscriptionFilter!]
-
-  """Checks for any expressions in this list."""
-  or: [PlayerSubscriptionFilter!]
-
-  """Negates the expression."""
-  not: PlayerSubscriptionFilter
-}
-
-"""Methods to use when ordering `FeedItem`."""
-enum FeedItemsOrderBy {
-  NATURAL
-  ID_ASC
-  ID_DESC
-  FEED_ID_ASC
-  FEED_ID_DESC
-  CONTENT_ASC
-  CONTENT_DESC
-  CREATED_AT_ASC
-  CREATED_AT_DESC
-  PRIMARY_KEY_ASC
-  PRIMARY_KEY_DESC
-}
-
-"""
-A condition to be used against `FeedItem` object types. All fields are tested
-for equality and combined with a logical ‘and.’
-"""
-input FeedItemCondition {
-  """Checks for equality with the object’s `id` field."""
-  id: BigInt
-
-  """Checks for equality with the object’s `feedId` field."""
-  feedId: BigInt
-
-  """Checks for equality with the object’s `content` field."""
-  content: JSON
-
-  """Checks for equality with the object’s `createdAt` field."""
-  createdAt: Datetime
-}
-
-"""
-A filter to be used against `FeedItem` object types. All fields are combined with a logical ‘and.’
-"""
-input FeedItemFilter {
-  """Filter by the object’s `id` field."""
-  id: BigIntFilter
-
-  """Filter by the object’s `feedId` field."""
-  feedId: BigIntFilter
-
-  """Filter by the object’s `content` field."""
-  content: JSONFilter
-
-  """Filter by the object’s `createdAt` field."""
-  createdAt: DatetimeFilter
-
-  """Checks for all expressions in this list."""
-  and: [FeedItemFilter!]
-
-  """Checks for any expressions in this list."""
-  or: [FeedItemFilter!]
-
-  """Negates the expression."""
-  not: FeedItemFilter
-}
-
-"""A `FeedItem` edge in the connection."""
-type FeedItemsEdge {
-  """A cursor for use in pagination."""
-  cursor: Cursor
-
-  """The `FeedItem` at the end of the edge."""
-  node: FeedItem!
-}
-
-"""A connection to a list of `Item` values."""
-type ItemsConnection {
-  """A list of `Item` objects."""
-  nodes: [Item!]!
-
-  """
-  A list of edges which contains the `Item` and cursor to aid in pagination.
-  """
-  edges: [ItemsEdge!]!
-
-  """Information to aid in pagination."""
-  pageInfo: PageInfo!
-
-  """The count of *all* `Item` you could get from the connection."""
-  totalCount: Int!
-}
-
-type Item implements Node {
-  """
-  A globally unique identifier. Can be used in various places throughout the system to identify this single value.
-  """
-  nodeId: ID!
-  id: BigInt!
-  itemKey: String!
-  name: String!
-  type: String
-  description: String
-  price: BigFloat
-  props: JSON
-}
-
-"""
-A floating point number that requires more precision than IEEE 754 binary 64
-"""
-scalar BigFloat
-
-"""A `Item` edge in the connection."""
-type ItemsEdge {
-  """A cursor for use in pagination."""
-  cursor: Cursor
-
-  """The `Item` at the end of the edge."""
-  node: Item!
-}
-
-"""Methods to use when ordering `Item`."""
-enum ItemsOrderBy {
-  NATURAL
-  ID_ASC
-  ID_DESC
-  ITEM_KEY_ASC
-  ITEM_KEY_DESC
-  NAME_ASC
-  NAME_DESC
-  TYPE_ASC
-  TYPE_DESC
-  DESCRIPTION_ASC
-  DESCRIPTION_DESC
-  PRICE_ASC
-  PRICE_DESC
-  PROPS_ASC
-  PROPS_DESC
-  PRIMARY_KEY_ASC
-  PRIMARY_KEY_DESC
-}
-
-"""
-A condition to be used against `Item` object types. All fields are tested for equality and combined with a logical ‘and.’
-"""
-input ItemCondition {
-  """Checks for equality with the object’s `id` field."""
-  id: BigInt
-
-  """Checks for equality with the object’s `itemKey` field."""
-  itemKey: String
-
-  """Checks for equality with the object’s `name` field."""
-  name: String
-
-  """Checks for equality with the object’s `type` field."""
-  type: String
-
-  """Checks for equality with the object’s `description` field."""
-  description: String
-
-  """Checks for equality with the object’s `price` field."""
-  price: BigFloat
-
-  """Checks for equality with the object’s `props` field."""
-  props: JSON
-}
-
-"""
-A filter to be used against `Item` object types. All fields are combined with a logical ‘and.’
-"""
-input ItemFilter {
-  """Filter by the object’s `id` field."""
-  id: BigIntFilter
-
-  """Filter by the object’s `itemKey` field."""
-  itemKey: StringFilter
-
-  """Filter by the object’s `name` field."""
-  name: StringFilter
-
-  """Filter by the object’s `type` field."""
-  type: StringFilter
-
-  """Filter by the object’s `description` field."""
-  description: StringFilter
-
-  """Filter by the object’s `price` field."""
-  price: BigFloatFilter
-
-  """Filter by the object’s `props` field."""
-  props: JSONFilter
-
-  """Checks for all expressions in this list."""
-  and: [ItemFilter!]
-
-  """Checks for any expressions in this list."""
-  or: [ItemFilter!]
-
-  """Negates the expression."""
-  not: ItemFilter
-}
-
-"""
 A filter to be used against BigFloat fields. All fields are combined with a logical ‘and.’
 """
 input BigFloatFilter {
@@ -1793,6 +566,63 @@ input BigFloatFilter {
   greaterThanOrEqualTo: BigFloat
 }
 
+"""
+A filter to be used against JSON fields. All fields are combined with a logical ‘and.’
+"""
+input JSONFilter {
+  """
+  Is null (if `true` is specified) or is not null (if `false` is specified).
+  """
+  isNull: Boolean
+
+  """Equal to the specified value."""
+  equalTo: JSON
+
+  """Not equal to the specified value."""
+  notEqualTo: JSON
+
+  """
+  Not equal to the specified value, treating null like an ordinary value.
+  """
+  distinctFrom: JSON
+
+  """Equal to the specified value, treating null like an ordinary value."""
+  notDistinctFrom: JSON
+
+  """Included in the specified list."""
+  in: [JSON!]
+
+  """Not included in the specified list."""
+  notIn: [JSON!]
+
+  """Less than the specified value."""
+  lessThan: JSON
+
+  """Less than or equal to the specified value."""
+  lessThanOrEqualTo: JSON
+
+  """Greater than the specified value."""
+  greaterThan: JSON
+
+  """Greater than or equal to the specified value."""
+  greaterThanOrEqualTo: JSON
+
+  """Contains the specified JSON."""
+  contains: JSON
+
+  """Contains the specified key."""
+  containsKey: String
+
+  """Contains all of the specified keys."""
+  containsAllKeys: [String!]
+
+  """Contains any of the specified keys."""
+  containsAnyKeys: [String!]
+
+  """Contained by the specified JSON."""
+  containedBy: JSON
+}
+
 """A connection to a list of `Marker` values."""
 type MarkersConnection {
   """A list of `Marker` objects."""
@@ -1808,6 +638,196 @@ type MarkersConnection {
 
   """The count of *all* `Marker` you could get from the connection."""
   totalCount: Int!
+}
+
+type Marker implements Node {
+  """
+  A globally unique identifier. Can be used in various places throughout the system to identify this single value.
+  """
+  nodeId: ID!
+  id: BigInt!
+  type: String
+  props: JSON
+
+  """Reads and enables pagination through a set of `PlayerMarker`."""
+  playerMarkers(
+    """Only read the first `n` values of the set."""
+    first: Int
+
+    """Only read the last `n` values of the set."""
+    last: Int
+
+    """
+    Skip the first `n` values from our `after` cursor, an alternative to cursor
+    based pagination. May not be used with `last`.
+    """
+    offset: Int
+
+    """Read all values in the set before (above) this cursor."""
+    before: Cursor
+
+    """Read all values in the set after (below) this cursor."""
+    after: Cursor
+
+    """The method to use when ordering `PlayerMarker`."""
+    orderBy: [PlayerMarkersOrderBy!] = [PRIMARY_KEY_ASC]
+
+    """
+    A condition to be used in determining which values should be returned by the collection.
+    """
+    condition: PlayerMarkerCondition
+
+    """
+    A filter to be used in determining which values should be returned by the collection.
+    """
+    filter: PlayerMarkerFilter
+  ): PlayerMarkersConnection!
+}
+
+"""A connection to a list of `PlayerMarker` values."""
+type PlayerMarkersConnection {
+  """A list of `PlayerMarker` objects."""
+  nodes: [PlayerMarker!]!
+
+  """
+  A list of edges which contains the `PlayerMarker` and cursor to aid in pagination.
+  """
+  edges: [PlayerMarkersEdge!]!
+
+  """Information to aid in pagination."""
+  pageInfo: PageInfo!
+
+  """The count of *all* `PlayerMarker` you could get from the connection."""
+  totalCount: Int!
+}
+
+type PlayerMarker implements Node {
+  """
+  A globally unique identifier. Can be used in various places throughout the system to identify this single value.
+  """
+  nodeId: ID!
+  playerId: BigInt!
+  markerId: BigInt!
+  props: JSON
+
+  """Reads a single `Player` that is related to this `PlayerMarker`."""
+  player: Player
+
+  """Reads a single `Marker` that is related to this `PlayerMarker`."""
+  marker: Marker
+}
+
+type Player implements Node {
+  """
+  A globally unique identifier. Can be used in various places throughout the system to identify this single value.
+  """
+  nodeId: ID!
+  id: BigInt!
+  providerId: String
+  username: String!
+  meta: JSON
+  position: JSON
+  updatedAt: Datetime
+
+  """Reads and enables pagination through a set of `PlayerMarker`."""
+  playerMarkers(
+    """Only read the first `n` values of the set."""
+    first: Int
+
+    """Only read the last `n` values of the set."""
+    last: Int
+
+    """
+    Skip the first `n` values from our `after` cursor, an alternative to cursor
+    based pagination. May not be used with `last`.
+    """
+    offset: Int
+
+    """Read all values in the set before (above) this cursor."""
+    before: Cursor
+
+    """Read all values in the set after (below) this cursor."""
+    after: Cursor
+
+    """The method to use when ordering `PlayerMarker`."""
+    orderBy: [PlayerMarkersOrderBy!] = [PRIMARY_KEY_ASC]
+
+    """
+    A condition to be used in determining which values should be returned by the collection.
+    """
+    condition: PlayerMarkerCondition
+
+    """
+    A filter to be used in determining which values should be returned by the collection.
+    """
+    filter: PlayerMarkerFilter
+  ): PlayerMarkersConnection!
+}
+
+"""
+A point in time as described by the [ISO
+8601](https://en.wikipedia.org/wiki/ISO_8601) standard. May or may not include a timezone.
+"""
+scalar Datetime
+
+"""Methods to use when ordering `PlayerMarker`."""
+enum PlayerMarkersOrderBy {
+  NATURAL
+  PLAYER_ID_ASC
+  PLAYER_ID_DESC
+  MARKER_ID_ASC
+  MARKER_ID_DESC
+  PROPS_ASC
+  PROPS_DESC
+  PRIMARY_KEY_ASC
+  PRIMARY_KEY_DESC
+}
+
+"""
+A condition to be used against `PlayerMarker` object types. All fields are
+tested for equality and combined with a logical ‘and.’
+"""
+input PlayerMarkerCondition {
+  """Checks for equality with the object’s `playerId` field."""
+  playerId: BigInt
+
+  """Checks for equality with the object’s `markerId` field."""
+  markerId: BigInt
+
+  """Checks for equality with the object’s `props` field."""
+  props: JSON
+}
+
+"""
+A filter to be used against `PlayerMarker` object types. All fields are combined with a logical ‘and.’
+"""
+input PlayerMarkerFilter {
+  """Filter by the object’s `playerId` field."""
+  playerId: BigIntFilter
+
+  """Filter by the object’s `markerId` field."""
+  markerId: BigIntFilter
+
+  """Filter by the object’s `props` field."""
+  props: JSONFilter
+
+  """Checks for all expressions in this list."""
+  and: [PlayerMarkerFilter!]
+
+  """Checks for any expressions in this list."""
+  or: [PlayerMarkerFilter!]
+
+  """Negates the expression."""
+  not: PlayerMarkerFilter
+}
+
+"""A `PlayerMarker` edge in the connection."""
+type PlayerMarkersEdge {
+  """A cursor for use in pagination."""
+  cursor: Cursor
+
+  """The `PlayerMarker` at the end of the edge."""
+  node: PlayerMarker!
 }
 
 """A `Marker` edge in the connection."""
@@ -1867,74 +887,6 @@ input MarkerFilter {
 
   """Negates the expression."""
   not: MarkerFilter
-}
-
-"""A connection to a list of `Pet` values."""
-type PetsConnection {
-  """A list of `Pet` objects."""
-  nodes: [Pet!]!
-
-  """
-  A list of edges which contains the `Pet` and cursor to aid in pagination.
-  """
-  edges: [PetsEdge!]!
-
-  """Information to aid in pagination."""
-  pageInfo: PageInfo!
-
-  """The count of *all* `Pet` you could get from the connection."""
-  totalCount: Int!
-}
-
-"""A `Pet` edge in the connection."""
-type PetsEdge {
-  """A cursor for use in pagination."""
-  cursor: Cursor
-
-  """The `Pet` at the end of the edge."""
-  node: Pet!
-}
-
-"""Methods to use when ordering `Pet`."""
-enum PetsOrderBy {
-  NATURAL
-  ID_ASC
-  ID_DESC
-  SPRITE_INDEX_ASC
-  SPRITE_INDEX_DESC
-  PRIMARY_KEY_ASC
-  PRIMARY_KEY_DESC
-}
-
-"""
-A condition to be used against `Pet` object types. All fields are tested for equality and combined with a logical ‘and.’
-"""
-input PetCondition {
-  """Checks for equality with the object’s `id` field."""
-  id: BigInt
-
-  """Checks for equality with the object’s `spriteIndex` field."""
-  spriteIndex: Int
-}
-
-"""
-A filter to be used against `Pet` object types. All fields are combined with a logical ‘and.’
-"""
-input PetFilter {
-  """Filter by the object’s `id` field."""
-  id: BigIntFilter
-
-  """Filter by the object’s `spriteIndex` field."""
-  spriteIndex: IntFilter
-
-  """Checks for all expressions in this list."""
-  and: [PetFilter!]
-
-  """Checks for any expressions in this list."""
-  or: [PetFilter!]
-
-  """Negates the expression."""
-  not: PetFilter
 }
 
 """A connection to a list of `Player` values."""
@@ -2038,139 +990,45 @@ input PlayerFilter {
 }
 
 """
-The root mutation type which contains root level fields which mutate data.
+A filter to be used against Datetime fields. All fields are combined with a logical ‘and.’
 """
-type Mutation {
-  """Create a new feed for the current player, optionally making it public"""
-  createFeed(
-    """
-    The exclusive input argument for this mutation. An object type, make sure to see documentation for this object’s fields.
-    """
-    input: CreateFeedInput!
-  ): CreateFeedPayload
-
-  """Create a new item in a feed owned by the current player"""
-  createFeedItem(
-    """
-    The exclusive input argument for this mutation. An object type, make sure to see documentation for this object’s fields.
-    """
-    input: CreateFeedItemInput!
-  ): CreateFeedItemPayload
-
-  """Subscribe the current player to a feed by its slug"""
-  subscribeFeed(
-    """
-    The exclusive input argument for this mutation. An object type, make sure to see documentation for this object’s fields.
-    """
-    input: SubscribeFeedInput!
-  ): SubscribeFeedPayload
-}
-
-"""The output of our `createFeed` mutation."""
-type CreateFeedPayload {
+input DatetimeFilter {
   """
-  The exact same `clientMutationId` that was provided in the mutation input,
-  unchanged and unused. May be used by a client to track mutations.
+  Is null (if `true` is specified) or is not null (if `false` is specified).
   """
-  clientMutationId: String
-  feed: Feed
+  isNull: Boolean
+
+  """Equal to the specified value."""
+  equalTo: Datetime
+
+  """Not equal to the specified value."""
+  notEqualTo: Datetime
 
   """
-  Our root query field type. Allows us to run any query from our mutation payload.
+  Not equal to the specified value, treating null like an ordinary value.
   """
-  query: Query
+  distinctFrom: Datetime
 
-  """Reads a single `Player` that is related to this `Feed`."""
-  player: Player
+  """Equal to the specified value, treating null like an ordinary value."""
+  notDistinctFrom: Datetime
 
-  """An edge for our `Feed`. May be used by Relay 1."""
-  feedEdge(
-    """The method to use when ordering `Feed`."""
-    orderBy: [FeedsOrderBy!] = [PRIMARY_KEY_ASC]
-  ): FeedsEdge
-}
+  """Included in the specified list."""
+  in: [Datetime!]
 
-"""All input for the `createFeed` mutation."""
-input CreateFeedInput {
-  """
-  An arbitrary string value with no semantic meaning. Will be included in the
-  payload verbatim. May be used to track mutations by the client.
-  """
-  clientMutationId: String
-  feedName: String
-  isPublic: Boolean
-}
+  """Not included in the specified list."""
+  notIn: [Datetime!]
 
-"""The output of our `createFeedItem` mutation."""
-type CreateFeedItemPayload {
-  """
-  The exact same `clientMutationId` that was provided in the mutation input,
-  unchanged and unused. May be used by a client to track mutations.
-  """
-  clientMutationId: String
-  feedItem: FeedItem
+  """Less than the specified value."""
+  lessThan: Datetime
 
-  """
-  Our root query field type. Allows us to run any query from our mutation payload.
-  """
-  query: Query
+  """Less than or equal to the specified value."""
+  lessThanOrEqualTo: Datetime
 
-  """Reads a single `Feed` that is related to this `FeedItem`."""
-  feed: Feed
+  """Greater than the specified value."""
+  greaterThan: Datetime
 
-  """An edge for our `FeedItem`. May be used by Relay 1."""
-  feedItemEdge(
-    """The method to use when ordering `FeedItem`."""
-    orderBy: [FeedItemsOrderBy!] = [PRIMARY_KEY_ASC]
-  ): FeedItemsEdge
-}
-
-"""All input for the `createFeedItem` mutation."""
-input CreateFeedItemInput {
-  """
-  An arbitrary string value with no semantic meaning. Will be included in the
-  payload verbatim. May be used to track mutations by the client.
-  """
-  clientMutationId: String
-  feedId: BigInt
-  itemContent: JSON
-}
-
-"""The output of our `subscribeFeed` mutation."""
-type SubscribeFeedPayload {
-  """
-  The exact same `clientMutationId` that was provided in the mutation input,
-  unchanged and unused. May be used by a client to track mutations.
-  """
-  clientMutationId: String
-  playerSubscription: PlayerSubscription
-
-  """
-  Our root query field type. Allows us to run any query from our mutation payload.
-  """
-  query: Query
-
-  """Reads a single `Player` that is related to this `PlayerSubscription`."""
-  player: Player
-
-  """Reads a single `Feed` that is related to this `PlayerSubscription`."""
-  feed: Feed
-
-  """An edge for our `PlayerSubscription`. May be used by Relay 1."""
-  playerSubscriptionEdge(
-    """The method to use when ordering `PlayerSubscription`."""
-    orderBy: [PlayerSubscriptionsOrderBy!] = [PRIMARY_KEY_ASC]
-  ): PlayerSubscriptionsEdge
-}
-
-"""All input for the `subscribeFeed` mutation."""
-input SubscribeFeedInput {
-  """
-  An arbitrary string value with no semantic meaning. Will be included in the
-  payload verbatim. May be used to track mutations by the client.
-  """
-  clientMutationId: String
-  feedSlug: String
+  """Greater than or equal to the specified value."""
+  greaterThanOrEqualTo: Datetime
 }
 
 """

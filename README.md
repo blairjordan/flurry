@@ -78,5 +78,3 @@ pnpm dev
 - The API needs Node 24 or older (see above). The client and tests run on any current Node.
 - `pnpm codegen` regenerates the client's GraphQL types. The API must be running. Run it after changing a `.graphql` file or the database schema.
 - The office has 12 desks. Further agents stand in the open area at the top of the floor.
-
-Pets and feeds are still in the database schema but nothing uses them.

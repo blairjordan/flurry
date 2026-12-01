@@ -74,100 +74,6 @@ export type BigIntFilter = {
   notIn?: InputMaybe<Array<Scalars['BigInt']['input']>>;
 };
 
-/** A filter to be used against Boolean fields. All fields are combined with a logical ‘and.’ */
-export type BooleanFilter = {
-  /** Not equal to the specified value, treating null like an ordinary value. */
-  distinctFrom?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Equal to the specified value. */
-  equalTo?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Greater than the specified value. */
-  greaterThan?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Greater than or equal to the specified value. */
-  greaterThanOrEqualTo?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Included in the specified list. */
-  in?: InputMaybe<Array<Scalars['Boolean']['input']>>;
-  /** Is null (if `true` is specified) or is not null (if `false` is specified). */
-  isNull?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Less than the specified value. */
-  lessThan?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Less than or equal to the specified value. */
-  lessThanOrEqualTo?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Equal to the specified value, treating null like an ordinary value. */
-  notDistinctFrom?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Not equal to the specified value. */
-  notEqualTo?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Not included in the specified list. */
-  notIn?: InputMaybe<Array<Scalars['Boolean']['input']>>;
-};
-
-/** All input for the `createFeed` mutation. */
-export type CreateFeedInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  feedName?: InputMaybe<Scalars['String']['input']>;
-  isPublic?: InputMaybe<Scalars['Boolean']['input']>;
-};
-
-/** All input for the `createFeedItem` mutation. */
-export type CreateFeedItemInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  feedId?: InputMaybe<Scalars['BigInt']['input']>;
-  itemContent?: InputMaybe<Scalars['JSON']['input']>;
-};
-
-/** The output of our `createFeedItem` mutation. */
-export type CreateFeedItemPayload = {
-  __typename?: 'CreateFeedItemPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Reads a single `Feed` that is related to this `FeedItem`. */
-  feed?: Maybe<Feed>;
-  feedItem?: Maybe<FeedItem>;
-  /** An edge for our `FeedItem`. May be used by Relay 1. */
-  feedItemEdge?: Maybe<FeedItemsEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our `createFeedItem` mutation. */
-export type CreateFeedItemPayloadFeedItemEdgeArgs = {
-  orderBy?: InputMaybe<Array<FeedItemsOrderBy>>;
-};
-
-/** The output of our `createFeed` mutation. */
-export type CreateFeedPayload = {
-  __typename?: 'CreateFeedPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  feed?: Maybe<Feed>;
-  /** An edge for our `Feed`. May be used by Relay 1. */
-  feedEdge?: Maybe<FeedsEdge>;
-  /** Reads a single `Player` that is related to this `Feed`. */
-  player?: Maybe<Player>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our `createFeed` mutation. */
-export type CreateFeedPayloadFeedEdgeArgs = {
-  orderBy?: InputMaybe<Array<FeedsOrderBy>>;
-};
-
 /** A filter to be used against Datetime fields. All fields are combined with a logical ‘and.’ */
 export type DatetimeFilter = {
   /** Not equal to the specified value, treating null like an ordinary value. */
@@ -192,235 +98,6 @@ export type DatetimeFilter = {
   notEqualTo?: InputMaybe<Scalars['Datetime']['input']>;
   /** Not included in the specified list. */
   notIn?: InputMaybe<Array<Scalars['Datetime']['input']>>;
-};
-
-export type Feed = Node & {
-  __typename?: 'Feed';
-  createdAt?: Maybe<Scalars['Datetime']['output']>;
-  /** Reads and enables pagination through a set of `FeedItem`. */
-  feedItems: FeedItemsConnection;
-  id: Scalars['BigInt']['output'];
-  isPublic: Scalars['Boolean']['output'];
-  name: Scalars['String']['output'];
-  /** A globally unique identifier. Can be used in various places throughout the system to identify this single value. */
-  nodeId: Scalars['ID']['output'];
-  /** Reads a single `Player` that is related to this `Feed`. */
-  player?: Maybe<Player>;
-  playerId: Scalars['BigInt']['output'];
-  /** Reads and enables pagination through a set of `PlayerSubscription`. */
-  playerSubscriptions: PlayerSubscriptionsConnection;
-  slug: Scalars['String']['output'];
-};
-
-
-export type FeedFeedItemsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<FeedItemCondition>;
-  filter?: InputMaybe<FeedItemFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<FeedItemsOrderBy>>;
-};
-
-
-export type FeedPlayerSubscriptionsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<PlayerSubscriptionCondition>;
-  filter?: InputMaybe<PlayerSubscriptionFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<PlayerSubscriptionsOrderBy>>;
-};
-
-/** A condition to be used against `Feed` object types. All fields are tested for equality and combined with a logical ‘and.’ */
-export type FeedCondition = {
-  /** Checks for equality with the object’s `createdAt` field. */
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Checks for equality with the object’s `id` field. */
-  id?: InputMaybe<Scalars['BigInt']['input']>;
-  /** Checks for equality with the object’s `isPublic` field. */
-  isPublic?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Checks for equality with the object’s `name` field. */
-  name?: InputMaybe<Scalars['String']['input']>;
-  /** Checks for equality with the object’s `playerId` field. */
-  playerId?: InputMaybe<Scalars['BigInt']['input']>;
-  /** Checks for equality with the object’s `slug` field. */
-  slug?: InputMaybe<Scalars['String']['input']>;
-};
-
-/** A filter to be used against `Feed` object types. All fields are combined with a logical ‘and.’ */
-export type FeedFilter = {
-  /** Checks for all expressions in this list. */
-  and?: InputMaybe<Array<FeedFilter>>;
-  /** Filter by the object’s `createdAt` field. */
-  createdAt?: InputMaybe<DatetimeFilter>;
-  /** Filter by the object’s `id` field. */
-  id?: InputMaybe<BigIntFilter>;
-  /** Filter by the object’s `isPublic` field. */
-  isPublic?: InputMaybe<BooleanFilter>;
-  /** Filter by the object’s `name` field. */
-  name?: InputMaybe<StringFilter>;
-  /** Negates the expression. */
-  not?: InputMaybe<FeedFilter>;
-  /** Checks for any expressions in this list. */
-  or?: InputMaybe<Array<FeedFilter>>;
-  /** Filter by the object’s `playerId` field. */
-  playerId?: InputMaybe<BigIntFilter>;
-  /** Filter by the object’s `slug` field. */
-  slug?: InputMaybe<StringFilter>;
-};
-
-export type FeedItem = Node & {
-  __typename?: 'FeedItem';
-  content: Scalars['JSON']['output'];
-  createdAt?: Maybe<Scalars['Datetime']['output']>;
-  /** Reads a single `Feed` that is related to this `FeedItem`. */
-  feed?: Maybe<Feed>;
-  feedId: Scalars['BigInt']['output'];
-  id: Scalars['BigInt']['output'];
-  /** A globally unique identifier. Can be used in various places throughout the system to identify this single value. */
-  nodeId: Scalars['ID']['output'];
-};
-
-/**
- * A condition to be used against `FeedItem` object types. All fields are tested
- * for equality and combined with a logical ‘and.’
- */
-export type FeedItemCondition = {
-  /** Checks for equality with the object’s `content` field. */
-  content?: InputMaybe<Scalars['JSON']['input']>;
-  /** Checks for equality with the object’s `createdAt` field. */
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Checks for equality with the object’s `feedId` field. */
-  feedId?: InputMaybe<Scalars['BigInt']['input']>;
-  /** Checks for equality with the object’s `id` field. */
-  id?: InputMaybe<Scalars['BigInt']['input']>;
-};
-
-/** A filter to be used against `FeedItem` object types. All fields are combined with a logical ‘and.’ */
-export type FeedItemFilter = {
-  /** Checks for all expressions in this list. */
-  and?: InputMaybe<Array<FeedItemFilter>>;
-  /** Filter by the object’s `content` field. */
-  content?: InputMaybe<JsonFilter>;
-  /** Filter by the object’s `createdAt` field. */
-  createdAt?: InputMaybe<DatetimeFilter>;
-  /** Filter by the object’s `feedId` field. */
-  feedId?: InputMaybe<BigIntFilter>;
-  /** Filter by the object’s `id` field. */
-  id?: InputMaybe<BigIntFilter>;
-  /** Negates the expression. */
-  not?: InputMaybe<FeedItemFilter>;
-  /** Checks for any expressions in this list. */
-  or?: InputMaybe<Array<FeedItemFilter>>;
-};
-
-/** A connection to a list of `FeedItem` values. */
-export type FeedItemsConnection = {
-  __typename?: 'FeedItemsConnection';
-  /** A list of edges which contains the `FeedItem` and cursor to aid in pagination. */
-  edges: Array<FeedItemsEdge>;
-  /** A list of `FeedItem` objects. */
-  nodes: Array<FeedItem>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `FeedItem` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `FeedItem` edge in the connection. */
-export type FeedItemsEdge = {
-  __typename?: 'FeedItemsEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `FeedItem` at the end of the edge. */
-  node: FeedItem;
-};
-
-/** Methods to use when ordering `FeedItem`. */
-export enum FeedItemsOrderBy {
-  ContentAsc = 'CONTENT_ASC',
-  ContentDesc = 'CONTENT_DESC',
-  CreatedAtAsc = 'CREATED_AT_ASC',
-  CreatedAtDesc = 'CREATED_AT_DESC',
-  FeedIdAsc = 'FEED_ID_ASC',
-  FeedIdDesc = 'FEED_ID_DESC',
-  IdAsc = 'ID_ASC',
-  IdDesc = 'ID_DESC',
-  Natural = 'NATURAL',
-  PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
-  PrimaryKeyDesc = 'PRIMARY_KEY_DESC'
-}
-
-/** A connection to a list of `Feed` values. */
-export type FeedsConnection = {
-  __typename?: 'FeedsConnection';
-  /** A list of edges which contains the `Feed` and cursor to aid in pagination. */
-  edges: Array<FeedsEdge>;
-  /** A list of `Feed` objects. */
-  nodes: Array<Feed>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `Feed` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `Feed` edge in the connection. */
-export type FeedsEdge = {
-  __typename?: 'FeedsEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `Feed` at the end of the edge. */
-  node: Feed;
-};
-
-/** Methods to use when ordering `Feed`. */
-export enum FeedsOrderBy {
-  CreatedAtAsc = 'CREATED_AT_ASC',
-  CreatedAtDesc = 'CREATED_AT_DESC',
-  IdAsc = 'ID_ASC',
-  IdDesc = 'ID_DESC',
-  IsPublicAsc = 'IS_PUBLIC_ASC',
-  IsPublicDesc = 'IS_PUBLIC_DESC',
-  NameAsc = 'NAME_ASC',
-  NameDesc = 'NAME_DESC',
-  Natural = 'NATURAL',
-  PlayerIdAsc = 'PLAYER_ID_ASC',
-  PlayerIdDesc = 'PLAYER_ID_DESC',
-  PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
-  PrimaryKeyDesc = 'PRIMARY_KEY_DESC',
-  SlugAsc = 'SLUG_ASC',
-  SlugDesc = 'SLUG_DESC'
-}
-
-/** A filter to be used against Int fields. All fields are combined with a logical ‘and.’ */
-export type IntFilter = {
-  /** Not equal to the specified value, treating null like an ordinary value. */
-  distinctFrom?: InputMaybe<Scalars['Int']['input']>;
-  /** Equal to the specified value. */
-  equalTo?: InputMaybe<Scalars['Int']['input']>;
-  /** Greater than the specified value. */
-  greaterThan?: InputMaybe<Scalars['Int']['input']>;
-  /** Greater than or equal to the specified value. */
-  greaterThanOrEqualTo?: InputMaybe<Scalars['Int']['input']>;
-  /** Included in the specified list. */
-  in?: InputMaybe<Array<Scalars['Int']['input']>>;
-  /** Is null (if `true` is specified) or is not null (if `false` is specified). */
-  isNull?: InputMaybe<Scalars['Boolean']['input']>;
-  /** Less than the specified value. */
-  lessThan?: InputMaybe<Scalars['Int']['input']>;
-  /** Less than or equal to the specified value. */
-  lessThanOrEqualTo?: InputMaybe<Scalars['Int']['input']>;
-  /** Equal to the specified value, treating null like an ordinary value. */
-  notDistinctFrom?: InputMaybe<Scalars['Int']['input']>;
-  /** Not equal to the specified value. */
-  notEqualTo?: InputMaybe<Scalars['Int']['input']>;
-  /** Not included in the specified list. */
-  notIn?: InputMaybe<Array<Scalars['Int']['input']>>;
 };
 
 export type Item = Node & {
@@ -649,35 +326,6 @@ export enum MarkersOrderBy {
   TypeDesc = 'TYPE_DESC'
 }
 
-/** The root mutation type which contains root level fields which mutate data. */
-export type Mutation = {
-  __typename?: 'Mutation';
-  /** Create a new feed for the current player, optionally making it public */
-  createFeed?: Maybe<CreateFeedPayload>;
-  /** Create a new item in a feed owned by the current player */
-  createFeedItem?: Maybe<CreateFeedItemPayload>;
-  /** Subscribe the current player to a feed by its slug */
-  subscribeFeed?: Maybe<SubscribeFeedPayload>;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateFeedArgs = {
-  input: CreateFeedInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationCreateFeedItemArgs = {
-  input: CreateFeedItemInput;
-};
-
-
-/** The root mutation type which contains root level fields which mutate data. */
-export type MutationSubscribeFeedArgs = {
-  input: SubscribeFeedInput;
-};
-
 /** An object with a globally unique `ID`. */
 export type Node = {
   /** A globally unique identifier. Can be used in various places throughout the system to identify this single value. */
@@ -697,113 +345,18 @@ export type PageInfo = {
   startCursor?: Maybe<Scalars['Cursor']['output']>;
 };
 
-export type Pet = Node & {
-  __typename?: 'Pet';
-  id: Scalars['BigInt']['output'];
-  /** A globally unique identifier. Can be used in various places throughout the system to identify this single value. */
-  nodeId: Scalars['ID']['output'];
-  /** Reads and enables pagination through a set of `PlayerPet`. */
-  playerPets: PlayerPetsConnection;
-  spriteIndex: Scalars['Int']['output'];
-};
-
-
-export type PetPlayerPetsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<PlayerPetCondition>;
-  filter?: InputMaybe<PlayerPetFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<PlayerPetsOrderBy>>;
-};
-
-/** A condition to be used against `Pet` object types. All fields are tested for equality and combined with a logical ‘and.’ */
-export type PetCondition = {
-  /** Checks for equality with the object’s `id` field. */
-  id?: InputMaybe<Scalars['BigInt']['input']>;
-  /** Checks for equality with the object’s `spriteIndex` field. */
-  spriteIndex?: InputMaybe<Scalars['Int']['input']>;
-};
-
-/** A filter to be used against `Pet` object types. All fields are combined with a logical ‘and.’ */
-export type PetFilter = {
-  /** Checks for all expressions in this list. */
-  and?: InputMaybe<Array<PetFilter>>;
-  /** Filter by the object’s `id` field. */
-  id?: InputMaybe<BigIntFilter>;
-  /** Negates the expression. */
-  not?: InputMaybe<PetFilter>;
-  /** Checks for any expressions in this list. */
-  or?: InputMaybe<Array<PetFilter>>;
-  /** Filter by the object’s `spriteIndex` field. */
-  spriteIndex?: InputMaybe<IntFilter>;
-};
-
-/** A connection to a list of `Pet` values. */
-export type PetsConnection = {
-  __typename?: 'PetsConnection';
-  /** A list of edges which contains the `Pet` and cursor to aid in pagination. */
-  edges: Array<PetsEdge>;
-  /** A list of `Pet` objects. */
-  nodes: Array<Pet>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `Pet` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `Pet` edge in the connection. */
-export type PetsEdge = {
-  __typename?: 'PetsEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `Pet` at the end of the edge. */
-  node: Pet;
-};
-
-/** Methods to use when ordering `Pet`. */
-export enum PetsOrderBy {
-  IdAsc = 'ID_ASC',
-  IdDesc = 'ID_DESC',
-  Natural = 'NATURAL',
-  PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
-  PrimaryKeyDesc = 'PRIMARY_KEY_DESC',
-  SpriteIndexAsc = 'SPRITE_INDEX_ASC',
-  SpriteIndexDesc = 'SPRITE_INDEX_DESC'
-}
-
 export type Player = Node & {
   __typename?: 'Player';
-  /** Reads and enables pagination through a set of `Feed`. */
-  feeds: FeedsConnection;
   id: Scalars['BigInt']['output'];
   meta?: Maybe<Scalars['JSON']['output']>;
   /** A globally unique identifier. Can be used in various places throughout the system to identify this single value. */
   nodeId: Scalars['ID']['output'];
   /** Reads and enables pagination through a set of `PlayerMarker`. */
   playerMarkers: PlayerMarkersConnection;
-  /** Reads and enables pagination through a set of `PlayerPet`. */
-  playerPets: PlayerPetsConnection;
-  /** Reads and enables pagination through a set of `PlayerSubscription`. */
-  playerSubscriptions: PlayerSubscriptionsConnection;
   position?: Maybe<Scalars['JSON']['output']>;
   providerId?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['Datetime']['output']>;
   username: Scalars['String']['output'];
-};
-
-
-export type PlayerFeedsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<FeedCondition>;
-  filter?: InputMaybe<FeedFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<FeedsOrderBy>>;
 };
 
 
@@ -816,30 +369,6 @@ export type PlayerPlayerMarkersArgs = {
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<PlayerMarkersOrderBy>>;
-};
-
-
-export type PlayerPlayerPetsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<PlayerPetCondition>;
-  filter?: InputMaybe<PlayerPetFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<PlayerPetsOrderBy>>;
-};
-
-
-export type PlayerPlayerSubscriptionsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<PlayerSubscriptionCondition>;
-  filter?: InputMaybe<PlayerSubscriptionFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<PlayerSubscriptionsOrderBy>>;
 };
 
 /** A condition to be used against `Player` object types. All fields are tested for equality and combined with a logical ‘and.’ */
@@ -957,181 +486,6 @@ export enum PlayerMarkersOrderBy {
   PropsDesc = 'PROPS_DESC'
 }
 
-export type PlayerPet = Node & {
-  __typename?: 'PlayerPet';
-  createdAt?: Maybe<Scalars['Datetime']['output']>;
-  level: Scalars['Int']['output'];
-  name?: Maybe<Scalars['String']['output']>;
-  /** A globally unique identifier. Can be used in various places throughout the system to identify this single value. */
-  nodeId: Scalars['ID']['output'];
-  /** Reads a single `Pet` that is related to this `PlayerPet`. */
-  pet?: Maybe<Pet>;
-  petId: Scalars['BigInt']['output'];
-  /** Reads a single `Player` that is related to this `PlayerPet`. */
-  player?: Maybe<Player>;
-  playerId: Scalars['BigInt']['output'];
-  xp: Scalars['Int']['output'];
-};
-
-/**
- * A condition to be used against `PlayerPet` object types. All fields are tested
- * for equality and combined with a logical ‘and.’
- */
-export type PlayerPetCondition = {
-  /** Checks for equality with the object’s `createdAt` field. */
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Checks for equality with the object’s `level` field. */
-  level?: InputMaybe<Scalars['Int']['input']>;
-  /** Checks for equality with the object’s `name` field. */
-  name?: InputMaybe<Scalars['String']['input']>;
-  /** Checks for equality with the object’s `petId` field. */
-  petId?: InputMaybe<Scalars['BigInt']['input']>;
-  /** Checks for equality with the object’s `playerId` field. */
-  playerId?: InputMaybe<Scalars['BigInt']['input']>;
-  /** Checks for equality with the object’s `xp` field. */
-  xp?: InputMaybe<Scalars['Int']['input']>;
-};
-
-/** A filter to be used against `PlayerPet` object types. All fields are combined with a logical ‘and.’ */
-export type PlayerPetFilter = {
-  /** Checks for all expressions in this list. */
-  and?: InputMaybe<Array<PlayerPetFilter>>;
-  /** Filter by the object’s `createdAt` field. */
-  createdAt?: InputMaybe<DatetimeFilter>;
-  /** Filter by the object’s `level` field. */
-  level?: InputMaybe<IntFilter>;
-  /** Filter by the object’s `name` field. */
-  name?: InputMaybe<StringFilter>;
-  /** Negates the expression. */
-  not?: InputMaybe<PlayerPetFilter>;
-  /** Checks for any expressions in this list. */
-  or?: InputMaybe<Array<PlayerPetFilter>>;
-  /** Filter by the object’s `petId` field. */
-  petId?: InputMaybe<BigIntFilter>;
-  /** Filter by the object’s `playerId` field. */
-  playerId?: InputMaybe<BigIntFilter>;
-  /** Filter by the object’s `xp` field. */
-  xp?: InputMaybe<IntFilter>;
-};
-
-/** A connection to a list of `PlayerPet` values. */
-export type PlayerPetsConnection = {
-  __typename?: 'PlayerPetsConnection';
-  /** A list of edges which contains the `PlayerPet` and cursor to aid in pagination. */
-  edges: Array<PlayerPetsEdge>;
-  /** A list of `PlayerPet` objects. */
-  nodes: Array<PlayerPet>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `PlayerPet` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `PlayerPet` edge in the connection. */
-export type PlayerPetsEdge = {
-  __typename?: 'PlayerPetsEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `PlayerPet` at the end of the edge. */
-  node: PlayerPet;
-};
-
-/** Methods to use when ordering `PlayerPet`. */
-export enum PlayerPetsOrderBy {
-  CreatedAtAsc = 'CREATED_AT_ASC',
-  CreatedAtDesc = 'CREATED_AT_DESC',
-  LevelAsc = 'LEVEL_ASC',
-  LevelDesc = 'LEVEL_DESC',
-  NameAsc = 'NAME_ASC',
-  NameDesc = 'NAME_DESC',
-  Natural = 'NATURAL',
-  PetIdAsc = 'PET_ID_ASC',
-  PetIdDesc = 'PET_ID_DESC',
-  PlayerIdAsc = 'PLAYER_ID_ASC',
-  PlayerIdDesc = 'PLAYER_ID_DESC',
-  PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
-  PrimaryKeyDesc = 'PRIMARY_KEY_DESC',
-  XpAsc = 'XP_ASC',
-  XpDesc = 'XP_DESC'
-}
-
-export type PlayerSubscription = Node & {
-  __typename?: 'PlayerSubscription';
-  createdAt?: Maybe<Scalars['Datetime']['output']>;
-  /** Reads a single `Feed` that is related to this `PlayerSubscription`. */
-  feed?: Maybe<Feed>;
-  feedId: Scalars['BigInt']['output'];
-  /** A globally unique identifier. Can be used in various places throughout the system to identify this single value. */
-  nodeId: Scalars['ID']['output'];
-  /** Reads a single `Player` that is related to this `PlayerSubscription`. */
-  player?: Maybe<Player>;
-  playerId: Scalars['BigInt']['output'];
-};
-
-/**
- * A condition to be used against `PlayerSubscription` object types. All fields are
- * tested for equality and combined with a logical ‘and.’
- */
-export type PlayerSubscriptionCondition = {
-  /** Checks for equality with the object’s `createdAt` field. */
-  createdAt?: InputMaybe<Scalars['Datetime']['input']>;
-  /** Checks for equality with the object’s `feedId` field. */
-  feedId?: InputMaybe<Scalars['BigInt']['input']>;
-  /** Checks for equality with the object’s `playerId` field. */
-  playerId?: InputMaybe<Scalars['BigInt']['input']>;
-};
-
-/** A filter to be used against `PlayerSubscription` object types. All fields are combined with a logical ‘and.’ */
-export type PlayerSubscriptionFilter = {
-  /** Checks for all expressions in this list. */
-  and?: InputMaybe<Array<PlayerSubscriptionFilter>>;
-  /** Filter by the object’s `createdAt` field. */
-  createdAt?: InputMaybe<DatetimeFilter>;
-  /** Filter by the object’s `feedId` field. */
-  feedId?: InputMaybe<BigIntFilter>;
-  /** Negates the expression. */
-  not?: InputMaybe<PlayerSubscriptionFilter>;
-  /** Checks for any expressions in this list. */
-  or?: InputMaybe<Array<PlayerSubscriptionFilter>>;
-  /** Filter by the object’s `playerId` field. */
-  playerId?: InputMaybe<BigIntFilter>;
-};
-
-/** A connection to a list of `PlayerSubscription` values. */
-export type PlayerSubscriptionsConnection = {
-  __typename?: 'PlayerSubscriptionsConnection';
-  /** A list of edges which contains the `PlayerSubscription` and cursor to aid in pagination. */
-  edges: Array<PlayerSubscriptionsEdge>;
-  /** A list of `PlayerSubscription` objects. */
-  nodes: Array<PlayerSubscription>;
-  /** Information to aid in pagination. */
-  pageInfo: PageInfo;
-  /** The count of *all* `PlayerSubscription` you could get from the connection. */
-  totalCount: Scalars['Int']['output'];
-};
-
-/** A `PlayerSubscription` edge in the connection. */
-export type PlayerSubscriptionsEdge = {
-  __typename?: 'PlayerSubscriptionsEdge';
-  /** A cursor for use in pagination. */
-  cursor?: Maybe<Scalars['Cursor']['output']>;
-  /** The `PlayerSubscription` at the end of the edge. */
-  node: PlayerSubscription;
-};
-
-/** Methods to use when ordering `PlayerSubscription`. */
-export enum PlayerSubscriptionsOrderBy {
-  CreatedAtAsc = 'CREATED_AT_ASC',
-  CreatedAtDesc = 'CREATED_AT_DESC',
-  FeedIdAsc = 'FEED_ID_ASC',
-  FeedIdDesc = 'FEED_ID_DESC',
-  Natural = 'NATURAL',
-  PlayerIdAsc = 'PLAYER_ID_ASC',
-  PlayerIdDesc = 'PLAYER_ID_DESC',
-  PrimaryKeyAsc = 'PRIMARY_KEY_ASC',
-  PrimaryKeyDesc = 'PRIMARY_KEY_DESC'
-}
-
 /** A connection to a list of `Player` values. */
 export type PlayersConnection = {
   __typename?: 'PlayersConnection';
@@ -1176,19 +530,6 @@ export enum PlayersOrderBy {
 /** The root query type which gives access points into the data universe. */
 export type Query = Node & {
   __typename?: 'Query';
-  currentPlayerId?: Maybe<Scalars['BigInt']['output']>;
-  currentPlayerProviderId?: Maybe<Scalars['String']['output']>;
-  feed?: Maybe<Feed>;
-  /** Reads a single `Feed` using its globally unique `ID`. */
-  feedByNodeId?: Maybe<Feed>;
-  feedByPlayerIdAndName?: Maybe<Feed>;
-  feedItem?: Maybe<FeedItem>;
-  /** Reads a single `FeedItem` using its globally unique `ID`. */
-  feedItemByNodeId?: Maybe<FeedItem>;
-  /** Reads and enables pagination through a set of `FeedItem`. */
-  feedItems?: Maybe<FeedItemsConnection>;
-  /** Reads and enables pagination through a set of `Feed`. */
-  feeds?: Maybe<FeedsConnection>;
   item?: Maybe<Item>;
   /** Reads a single `Item` using its globally unique `ID`. */
   itemByNodeId?: Maybe<Item>;
@@ -1203,12 +544,6 @@ export type Query = Node & {
   node?: Maybe<Node>;
   /** The root query type must be a `Node` to work well with Relay 1 mutations. This just resolves to `query`. */
   nodeId: Scalars['ID']['output'];
-  pet?: Maybe<Pet>;
-  /** Reads a single `Pet` using its globally unique `ID`. */
-  petByNodeId?: Maybe<Pet>;
-  petBySpriteIndex?: Maybe<Pet>;
-  /** Reads and enables pagination through a set of `Pet`. */
-  pets?: Maybe<PetsConnection>;
   player?: Maybe<Player>;
   /** Reads a single `Player` using its globally unique `ID`. */
   playerByNodeId?: Maybe<Player>;
@@ -1218,16 +553,6 @@ export type Query = Node & {
   playerMarkerByNodeId?: Maybe<PlayerMarker>;
   /** Reads and enables pagination through a set of `PlayerMarker`. */
   playerMarkers?: Maybe<PlayerMarkersConnection>;
-  playerPet?: Maybe<PlayerPet>;
-  /** Reads a single `PlayerPet` using its globally unique `ID`. */
-  playerPetByNodeId?: Maybe<PlayerPet>;
-  /** Reads and enables pagination through a set of `PlayerPet`. */
-  playerPets?: Maybe<PlayerPetsConnection>;
-  playerSubscription?: Maybe<PlayerSubscription>;
-  /** Reads a single `PlayerSubscription` using its globally unique `ID`. */
-  playerSubscriptionByNodeId?: Maybe<PlayerSubscription>;
-  /** Reads and enables pagination through a set of `PlayerSubscription`. */
-  playerSubscriptions?: Maybe<PlayerSubscriptionsConnection>;
   /** Reads and enables pagination through a set of `Player`. */
   players?: Maybe<PlayersConnection>;
   /**
@@ -1235,63 +560,6 @@ export type Query = Node & {
    * which can only query top level fields if they are in a particular form.
    */
   query: Query;
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryFeedArgs = {
-  id: Scalars['BigInt']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryFeedByNodeIdArgs = {
-  nodeId: Scalars['ID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryFeedByPlayerIdAndNameArgs = {
-  name: Scalars['String']['input'];
-  playerId: Scalars['BigInt']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryFeedItemArgs = {
-  id: Scalars['BigInt']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryFeedItemByNodeIdArgs = {
-  nodeId: Scalars['ID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryFeedItemsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<FeedItemCondition>;
-  filter?: InputMaybe<FeedItemFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<FeedItemsOrderBy>>;
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryFeedsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<FeedCondition>;
-  filter?: InputMaybe<FeedFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<FeedsOrderBy>>;
 };
 
 
@@ -1352,37 +620,6 @@ export type QueryNodeArgs = {
 
 
 /** The root query type which gives access points into the data universe. */
-export type QueryPetArgs = {
-  id: Scalars['BigInt']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryPetByNodeIdArgs = {
-  nodeId: Scalars['ID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryPetBySpriteIndexArgs = {
-  spriteIndex: Scalars['Int']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryPetsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<PetCondition>;
-  filter?: InputMaybe<PetFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<PetsOrderBy>>;
-};
-
-
-/** The root query type which gives access points into the data universe. */
 export type QueryPlayerArgs = {
   id: Scalars['BigInt']['input'];
 };
@@ -1423,58 +660,6 @@ export type QueryPlayerMarkersArgs = {
   last?: InputMaybe<Scalars['Int']['input']>;
   offset?: InputMaybe<Scalars['Int']['input']>;
   orderBy?: InputMaybe<Array<PlayerMarkersOrderBy>>;
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryPlayerPetArgs = {
-  petId: Scalars['BigInt']['input'];
-  playerId: Scalars['BigInt']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryPlayerPetByNodeIdArgs = {
-  nodeId: Scalars['ID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryPlayerPetsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<PlayerPetCondition>;
-  filter?: InputMaybe<PlayerPetFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<PlayerPetsOrderBy>>;
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryPlayerSubscriptionArgs = {
-  feedId: Scalars['BigInt']['input'];
-  playerId: Scalars['BigInt']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryPlayerSubscriptionByNodeIdArgs = {
-  nodeId: Scalars['ID']['input'];
-};
-
-
-/** The root query type which gives access points into the data universe. */
-export type QueryPlayerSubscriptionsArgs = {
-  after?: InputMaybe<Scalars['Cursor']['input']>;
-  before?: InputMaybe<Scalars['Cursor']['input']>;
-  condition?: InputMaybe<PlayerSubscriptionCondition>;
-  filter?: InputMaybe<PlayerSubscriptionFilter>;
-  first?: InputMaybe<Scalars['Int']['input']>;
-  last?: InputMaybe<Scalars['Int']['input']>;
-  offset?: InputMaybe<Scalars['Int']['input']>;
-  orderBy?: InputMaybe<Array<PlayerSubscriptionsOrderBy>>;
 };
 
 
@@ -1568,41 +753,6 @@ export type StringFilter = {
   startsWithInsensitive?: InputMaybe<Scalars['String']['input']>;
 };
 
-/** All input for the `subscribeFeed` mutation. */
-export type SubscribeFeedInput = {
-  /**
-   * An arbitrary string value with no semantic meaning. Will be included in the
-   * payload verbatim. May be used to track mutations by the client.
-   */
-  clientMutationId?: InputMaybe<Scalars['String']['input']>;
-  feedSlug?: InputMaybe<Scalars['String']['input']>;
-};
-
-/** The output of our `subscribeFeed` mutation. */
-export type SubscribeFeedPayload = {
-  __typename?: 'SubscribeFeedPayload';
-  /**
-   * The exact same `clientMutationId` that was provided in the mutation input,
-   * unchanged and unused. May be used by a client to track mutations.
-   */
-  clientMutationId?: Maybe<Scalars['String']['output']>;
-  /** Reads a single `Feed` that is related to this `PlayerSubscription`. */
-  feed?: Maybe<Feed>;
-  /** Reads a single `Player` that is related to this `PlayerSubscription`. */
-  player?: Maybe<Player>;
-  playerSubscription?: Maybe<PlayerSubscription>;
-  /** An edge for our `PlayerSubscription`. May be used by Relay 1. */
-  playerSubscriptionEdge?: Maybe<PlayerSubscriptionsEdge>;
-  /** Our root query field type. Allows us to run any query from our mutation payload. */
-  query?: Maybe<Query>;
-};
-
-
-/** The output of our `subscribeFeed` mutation. */
-export type SubscribeFeedPayloadPlayerSubscriptionEdgeArgs = {
-  orderBy?: InputMaybe<Array<PlayerSubscriptionsOrderBy>>;
-};
-
 /** The root subscription type: contains realtime events you can subscribe to with the `subscription` operation. */
 export type Subscription = {
   __typename?: 'Subscription';
@@ -1627,12 +777,12 @@ export type GetOfficeQuery = { __typename?: 'Query', players?: { __typename?: 'P
 export type MarkerUpdatesSubscriptionVariables = Exact<{ [key: string]: never; }>;
 
 
-export type MarkerUpdatesSubscription = { __typename?: 'Subscription', listen: { __typename?: 'ListenPayload', relatedNode?: { __typename?: 'Feed' } | { __typename?: 'FeedItem' } | { __typename?: 'Item' } | { __typename?: 'Marker', nodeId: string, id: any, type?: string | null, props?: any | null, playerMarkers: { __typename?: 'PlayerMarkersConnection', nodes: Array<{ __typename?: 'PlayerMarker', playerId: any }> } } | { __typename?: 'Pet' } | { __typename?: 'Player' } | { __typename?: 'PlayerMarker' } | { __typename?: 'PlayerPet' } | { __typename?: 'PlayerSubscription' } | { __typename?: 'Query' } | null } };
+export type MarkerUpdatesSubscription = { __typename?: 'Subscription', listen: { __typename?: 'ListenPayload', relatedNode?: { __typename?: 'Item' } | { __typename?: 'Marker', nodeId: string, id: any, type?: string | null, props?: any | null, playerMarkers: { __typename?: 'PlayerMarkersConnection', nodes: Array<{ __typename?: 'PlayerMarker', playerId: any }> } } | { __typename?: 'Player' } | { __typename?: 'PlayerMarker' } | { __typename?: 'Query' } | null } };
 
 export type PlayerUpdatesSubscriptionVariables = Exact<{ [key: string]: never; }>;
 
 
-export type PlayerUpdatesSubscription = { __typename?: 'Subscription', listen: { __typename?: 'ListenPayload', relatedNode?: { __typename?: 'Feed' } | { __typename?: 'FeedItem' } | { __typename?: 'Item' } | { __typename?: 'Marker' } | { __typename?: 'Pet' } | { __typename?: 'Player', nodeId: string, id: any, username: string, meta?: any | null, position?: any | null, providerId?: string | null } | { __typename?: 'PlayerMarker' } | { __typename?: 'PlayerPet' } | { __typename?: 'PlayerSubscription' } | { __typename?: 'Query' } | null } };
+export type PlayerUpdatesSubscription = { __typename?: 'Subscription', listen: { __typename?: 'ListenPayload', relatedNode?: { __typename?: 'Item' } | { __typename?: 'Marker' } | { __typename?: 'Player', nodeId: string, id: any, username: string, meta?: any | null, position?: any | null, providerId?: string | null } | { __typename?: 'PlayerMarker' } | { __typename?: 'Query' } | null } };
 
 export const AgentFieldsFragmentDoc = gql`
     fragment AgentFields on Player {

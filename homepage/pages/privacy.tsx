@@ -17,12 +17,11 @@ We collect the following types of information to provide and improve our service
 
 ### 1.2 Profile Information
 - **User-Provided:** Username, role, company, and profile text for personalization.
-- **Metamask (Optional):** Public wallet address if users choose to integrate Web3 features.
 - **Status Data:** Ephemeral status updates from the [VS Code Hive Status Plugin](https://marketplace.visualstudio.com/items?itemName=Pegleg.hive-status).
 
 ### 1.3 Communication and Chat
 - **Direct Messages (DMs):** Stored for user retrieval.
-- **Public Chats:** Stored and streamed publicly for subscribers.
+- **Public Chats:** Stored and shown publicly.
 
 ### 1.4 Analytics and Cookies
 - We collect only **basic, non-personal analytics** on our landing page to understand user interaction.
@@ -36,7 +35,6 @@ We use the information collected for the following purposes:
 - **Account Management:** To create and manage user profiles.
 - **AI Assistance:** To power automated agents by providing user profile context and customizations.
 - **Collaboration:** To facilitate real-time communication and workspace sharing.
-- **Quality Assurance:** To improve services through video recordings, which are automatically deleted after 30 days.
 
 We do not use your personal data for advertising or profiling.
 
@@ -54,7 +52,6 @@ We implement strict security measures to protect your data:
 
 - **Identity and Authentication:** User identity is managed via API keys. We do not store passwords.
 - **Data Storage:** Non-sensitive user data is stored in a PostgreSQL database.
-- **Video Streams:** Managed by Cloudflare, with automatic deletion after 30 days.
 - **Server Location:** All Flurry servers operate in Singapore.
 - **Encryption:** All data is encrypted in transit via HTTPS.
 
@@ -66,7 +63,6 @@ We only share data with third parties for essential services:
 
 - **Infrastructure:** Cloud hosting providers for application and data services.
 - **AI Services:** OpenAI for automated assistants, using user profile and workspace context.
-- **Web3:** MetaMask for wallet integration (if enabled by the user).
 
 We do not sell, rent, or share personal data for advertising purposes.
 
@@ -99,7 +95,6 @@ We retain user data for as long as the account remains active. Dormant accounts 
 Specific retention periods include:
 - **Profile Data:** Stored until account deletion.
 - **Chat History:** Retained until account deletion.
-- **Video Recordings:** Automatically deleted after 30 days.
 
 ## 9. Right to Lodge a Complaint (GDPR Compliance)
 
