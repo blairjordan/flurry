@@ -6,12 +6,8 @@ RUN npm install -g pnpm@9
 COPY package.json pnpm-workspace.yaml ./
 COPY client/package.json ./client/
 
-ARG VITE_HTTP_LINK
-ARG VITE_WS_LINK
 ARG VITE_WORKTRAIL_URL
 
-ENV VITE_HTTP_LINK=$VITE_HTTP_LINK
-ENV VITE_WS_LINK=$VITE_WS_LINK
 ENV VITE_WORKTRAIL_URL=$VITE_WORKTRAIL_URL
 
 RUN pnpm install --force

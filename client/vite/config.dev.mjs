@@ -8,6 +8,12 @@ export default defineConfig({
   plugins: [react(), graphql()],
   server: {
     port: 8080,
+    proxy: {
+      "/graphql": {
+        target: process.env.API_URL || "http://localhost:3000",
+        ws: true,
+      },
+    },
   },
 })
 

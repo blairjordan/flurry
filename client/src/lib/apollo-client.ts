@@ -2,12 +2,15 @@ import { ApolloClient, HttpLink, InMemoryCache, split } from "@apollo/client"
 import { WebSocketLink } from "@apollo/client/link/ws"
 import { getMainDefinition } from "@apollo/client/utilities"
 
+// The API is served on the page's own origin, by nginx in production and by
+// Vite's proxy in development, so the office works on whatever address it is
+// opened from.
 const httpLink = new HttpLink({
-  uri: import.meta.env.VITE_HTTP_LINK,
+  uri: "/graphql",
 })
 
 const wsLink = new WebSocketLink({
-  uri: import.meta.env.VITE_WS_LINK,
+  uri: `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/graphql`,
   options: {
     reconnect: true,
     lazy: true,

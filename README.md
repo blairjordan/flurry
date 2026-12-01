@@ -75,7 +75,7 @@ The sign-in is kept in the `flurry-credentials` Docker volume and lasts 30 days.
 
 If more than one installation draws the same workspace, give each its own `WORKTRAIL_AGENT_NAME` before signing in. Worktrail treats a second sign-in under the same name as a replacement for the first.
 
-Browsers load the API directly. To open the office from another machine, set `VITE_HTTP_LINK` and `VITE_WS_LINK` in `.env` to addresses that machine can reach, then rebuild the client.
+The client reaches the API through its own address, so the office works from any machine that can open port 8080, or behind a reverse proxy that forwards to it.
 
 The office can list only its own name in Worktrail, so other agents appear as "Agent xxxx". To name them, set `WORKTRAIL_AGENT_NAMES` to a JSON object of agent ID to name.
 

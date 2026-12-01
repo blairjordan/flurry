@@ -87,8 +87,7 @@ start api "$ROOT/api" "$API_NODE" dist/index.js
 wait_for http://localhost:3000/healthz
 
 echo "Starting the Flurry client and the simulated agents"
-VITE_HTTP_LINK=http://localhost:3000/graphql VITE_WS_LINK=ws://localhost:3000/graphql \
-  VITE_WORKTRAIL_URL="$WORKTRAIL_URL" \
+VITE_WORKTRAIL_URL="$WORKTRAIL_URL" \
   start client "$ROOT/client" pnpm exec vite --config vite/config.dev.mjs --strictPort
 start agents "$ROOT/demo" node agents.mjs
 wait_for http://localhost:8080/

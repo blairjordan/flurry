@@ -63,8 +63,6 @@ services:
       context: .
       dockerfile: Dockerfile.client
       args:
-        VITE_HTTP_LINK: ${VITE_HTTP_LINK:-http://localhost:3000/graphql}
-        VITE_WS_LINK: ${VITE_WS_LINK:-ws://localhost:3000/graphql}
         VITE_WORKTRAIL_URL: ${VITE_WORKTRAIL_URL:-}
     depends_on:
       api:
