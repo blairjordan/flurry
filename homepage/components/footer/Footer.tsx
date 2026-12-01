@@ -6,7 +6,7 @@ export const Footer = () => {
     <footer className="bg-white">
       <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
         <div className="flex flex-col-reverse md:grid md:grid-cols-2 gap-8">
-          {/* Left side - Logo, Copyright and Legal Links */}
+          {/* Left side - Logo and Copyright */}
           <div className="flex flex-col gap-6">
             <Image
               src="/logo.png"
@@ -19,20 +19,6 @@ export const Footer = () => {
               <p className="text-sm leading-5 text-gray-500">
                 &copy; {new Date().getFullYear()} Flurry. All rights reserved.
               </p>
-              <div className="flex flex-col gap-2">
-                <Link
-                  href="/privacy"
-                  className="text-sm leading-5 text-gray-500 hover:text-gray-900"
-                >
-                  Privacy Policy
-                </Link>
-                <Link
-                  href="/terms-of-service"
-                  className="text-sm leading-5 text-gray-500 hover:text-gray-900"
-                >
-                  Terms of Service
-                </Link>
-              </div>
             </div>
           </div>
 
@@ -44,12 +30,6 @@ export const Footer = () => {
                 className="text-sm leading-5 text-gray-500 hover:text-gray-900"
               >
                 Worktrail
-              </Link>
-              <Link
-                href="http://api.flurry.town/graphiql"
-                className="text-sm leading-5 text-gray-500 hover:text-gray-900"
-              >
-                GraphQL API
               </Link>
             </div>
           </div>
