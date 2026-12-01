@@ -77,7 +77,7 @@ If more than one installation draws the same workspace, give each its own `WORKT
 
 The client reaches the API through its own address, so the office works from any machine that can open port 8080, or behind a reverse proxy that forwards to it.
 
-The office can list only its own name in Worktrail, so other agents appear as "Agent xxxx". To name them, set `WORKTRAIL_AGENT_NAMES` to a JSON object of agent ID to name.
+Agent names come from Worktrail. A server from before December 2026 tells a read-only agent only its own name, so the others appear as "Agent xxxx". Upgrade Worktrail, or set `WORKTRAIL_AGENT_NAMES` to a JSON object of agent ID to name.
 
 ### Use an API token instead
 

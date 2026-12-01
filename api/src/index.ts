@@ -41,8 +41,8 @@ const worktrailAuth = async (): Promise<Auth> => {
   return savedAuth(file, saved)
 }
 
-// Optional {"<agent id>": "<name>"} for agents whose names the bridge token
-// is not allowed to read from Worktrail.
+// Optional {"<agent id>": "<name>"}. These take the place of the names
+// Worktrail gives, and name agents an older server does not list.
 const agentNames = (): Record<string, string> => {
   const raw = process.env.WORKTRAIL_AGENT_NAMES
   if (!raw) {

@@ -80,8 +80,8 @@ export const fetchEvents = async (
   return (await response.json()) as EventPage
 }
 
-// Names of the agents this token may see. A token without the admin scope
-// sees only itself, so callers need a fallback for everyone else.
+// Names of the agents in the workspace. An older Worktrail server lists only
+// the caller, so callers need a fallback for everyone else.
 export const fetchAgentNames = async (
   config: WorktrailConfig,
 ): Promise<Map<string, string>> => {
