@@ -1,9 +1,23 @@
 import type { WorktrailEvent } from "./office"
 
+// Supplies the bearer token for each request.
+export interface Auth {
+  token(): Promise<string>
+  // Called when Worktrail refuses `used`. Resolves true once a different
+  // token is ready to try.
+  renew(used: string): Promise<boolean>
+}
+
+// A token that cannot be renewed, such as an API token.
+export const fixedToken = (token: string): Auth => ({
+  token: async () => token,
+  renew: async () => false,
+})
+
 export interface WorktrailConfig {
   url: string
   workspace: string
-  token: string
+  auth: Auth
 }
 
 interface EventPage {
@@ -33,11 +47,18 @@ const request = async (
     workspace: config.workspace,
     ...params,
   }).toString()
-  const response = await fetch(url, {
-    headers: { Authorization: `Bearer ${config.token}`, ...headers },
-    redirect: "error",
-    signal,
-  })
+  const send = (token: string) =>
+    fetch(url, {
+      headers: { Authorization: `Bearer ${token}`, ...headers },
+      redirect: "error",
+      signal,
+    })
+  const token = await config.auth.token()
+  let response = await send(token)
+  if (response.status === 401 && (await config.auth.renew(token))) {
+    await response.body?.cancel()
+    response = await send(await config.auth.token())
+  }
   if (!response.ok) {
     await response.body?.cancel()
     throw new WorktrailError(

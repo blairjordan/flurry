@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
     "start": "node dist/index.js",
+    "connect": "tsx src/connect.ts",
     "copy-graphiql": "copyfiles -u 1 src/graphiql.html dist",
     "build": "tsc && npm run copy-graphiql",
     "lint": "eslint .",

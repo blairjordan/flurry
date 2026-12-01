@@ -48,8 +48,12 @@ services:
       DATABASE_URL: postgres://flurryuser:flurrypassword@db:5432/flurrydb?sslmode=disable
       WORKTRAIL_URL: ${WORKTRAIL_URL:?set WORKTRAIL_URL}
       WORKTRAIL_WORKSPACE: ${WORKTRAIL_WORKSPACE:-personal}
-      WORKTRAIL_TOKEN: ${WORKTRAIL_TOKEN:?set WORKTRAIL_TOKEN}
+      WORKTRAIL_TOKEN: ${WORKTRAIL_TOKEN:-}
+      WORKTRAIL_CREDENTIALS: /credentials/worktrail.json
+      WORKTRAIL_AGENT_NAME: ${WORKTRAIL_AGENT_NAME:-}
       WORKTRAIL_AGENT_NAMES: ${WORKTRAIL_AGENT_NAMES:-}
+    volumes:
+      - flurry-credentials:/credentials
     ports:
       - "3000:3000"
     restart: unless-stopped
@@ -89,3 +93,4 @@ services:
 
 volumes:
   flurry-postgres-data:
+  flurry-credentials:

@@ -8,6 +8,7 @@
     "dev:client": "pnpm -r --filter {./client/**} dev",
     "dev:api": "pnpm -r --filter {./api/**} dev",
     "dev": "pnpm -r dev",
+    "worktrail:connect": "pnpm --filter ./api run connect",
     "build:api": "pnpm -r --filter {./api/**} build",
     "build:client": "pnpm -r --filter {./client/**} build",
     "codegen": "pnpm -r --filter {./client/**} codegen",

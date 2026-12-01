@@ -2,18 +2,24 @@ import assert from "node:assert/strict"
 import { createServer, IncomingMessage, ServerResponse } from "node:http"
 import { AddressInfo } from "node:net"
 import { test } from "node:test"
-import { fetchEvents, streamEvents, WorktrailError } from "./client"
+import {
+  fetchEvents,
+  fixedToken,
+  streamEvents,
+  WorktrailConfig,
+  WorktrailError,
+} from "./client"
 
 // Runs a local server standing in for Worktrail and hands back its config.
 const withServer = async (
   handler: (request: IncomingMessage, response: ServerResponse) => void,
-  run: (config: { url: string; workspace: string; token: string }) => Promise<void>,
+  run: (config: WorktrailConfig) => Promise<void>,
 ) => {
   const server = createServer(handler)
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve))
   const { port } = server.address() as AddressInfo
   try {
-    await run({ url: `http://127.0.0.1:${port}`, workspace: "team", token: "secret" })
+    await run({ url: `http://127.0.0.1:${port}`, workspace: "team", auth: fixedToken("secret") })
   } finally {
     server.closeAllConnections()
     await new Promise((resolve) => server.close(resolve))

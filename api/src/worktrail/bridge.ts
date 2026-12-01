@@ -260,7 +260,7 @@ export const worktrailBridge = ({
           (error.status === 401 || error.status === 403)
         console.error(
           refused
-            ? "Worktrail refused the bridge token. Check WORKTRAIL_TOKEN and its workspace."
+            ? "Worktrail refused the bridge. Sign it in again (see README), or check WORKTRAIL_TOKEN and its workspace."
             : "Worktrail connection lost:",
           refused ? "" : error,
         )

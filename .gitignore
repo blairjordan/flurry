@@ -4,6 +4,7 @@ client/public/tiles/
 node_modules/
 .pnpm-store/
 .env
+.flurry/
 .next/
 dist/
 build/

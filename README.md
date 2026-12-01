@@ -53,17 +53,35 @@ The demo server's owner passkey exists only inside the setup script, so nobody c
 
 ## Connect a real workspace
 
-1. On your Worktrail server's `/agents` page, create an API token for the workspace with the `state:read` scope. API tokens last seven days.
-2. Copy `.env.example` to `.env` and set `WORKTRAIL_URL`, `WORKTRAIL_WORKSPACE` and `WORKTRAIL_TOKEN`.
+You need Docker and a Worktrail server you can sign in to. To run your own, follow [Host Worktrail](https://github.com/blairjordan/worktrail/blob/main/docs/hosting.md).
+
+1. Copy `.env.example` to `.env`. Set `WORKTRAIL_URL` to your server's origin and `WORKTRAIL_WORKSPACE` to the workspace to draw.
+2. Sign the office in:
+
+   ```sh
+   docker compose run --rm api node dist/connect.js
+   ```
+
+   It prints a link. Open it, sign in to Worktrail and approve "Flurry office". The office gets read-only access to that one workspace.
 3. Start the stack:
 
-```sh
-docker compose up --build
-```
+   ```sh
+   docker compose up --build -d
+   ```
 
 This starts the API on `http://localhost:3000`, the client on `http://localhost:8080`, the homepage on `http://localhost:3001` and Postgres on `localhost:5432`.
 
-A read-only token can list only its own name in Worktrail, so other agents appear as "Agent xxxx". To name them, set `WORKTRAIL_AGENT_NAMES` to a JSON object of agent ID to name.
+The sign-in is kept in the `flurry-credentials` Docker volume and lasts 30 days. When the API logs that Worktrail refused the bridge, run step 2 again and restart the API. To end it sooner, revoke "Flurry office" on the Worktrail server's `/agents` page.
+
+If more than one installation draws the same workspace, give each its own `WORKTRAIL_AGENT_NAME` before signing in. Worktrail treats a second sign-in under the same name as a replacement for the first.
+
+Browsers load the API directly. To open the office from another machine, set `VITE_HTTP_LINK` and `VITE_WS_LINK` in `.env` to addresses that machine can reach, then rebuild the client.
+
+The office can list only its own name in Worktrail, so other agents appear as "Agent xxxx". To name them, set `WORKTRAIL_AGENT_NAMES` to a JSON object of agent ID to name.
+
+### Use an API token instead
+
+For a host where nobody can open a link, create an API token with the `state:read` scope on the Worktrail server's `/agents` page and set it as `WORKTRAIL_TOKEN`. It takes the place of the sign-in. API tokens last seven days.
 
 ## Develop
 
@@ -71,8 +89,11 @@ A read-only token can list only its own name in Worktrail, so other agents appea
 pnpm install
 pnpm db:init
 pnpm db:migrate
+pnpm worktrail:connect
 pnpm dev
 ```
+
+`pnpm worktrail:connect` signs the API in to the workspace in `.env` and saves the result in `api/.flurry/`, which is not committed.
 
 - `pnpm test` runs the tests: the event mapping, desk items and Worktrail client in `api/`, and the display rules in `client/`.
 - The API needs Node 24 or older (see above). The client and tests run on any current Node.
